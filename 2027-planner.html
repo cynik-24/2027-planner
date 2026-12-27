@@ -351,7 +351,7 @@ header button[aria-current]:not(.m){font-weight:inherit;-webkit-text-stroke:.35p
 #ts{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:34px;height:18px;margin-left:8px;border:1px solid var(--ink);border-radius:9px;transition:background .2s}#ts::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--ink);transition:left .2s}#ts[aria-checked=true]{background:var(--k)}#ts[aria-checked=true]::after{left:18px}#ts:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #te{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}#te i{width:8px;height:8px;margin:0 4px;background:var(--k)}#te.on i{width:16px;height:16px;margin:0;background:none;border:1.5px solid var(--k)}
 header>.r:first-child{height:47px;box-sizing:border-box;padding-bottom:6px;border-bottom:1px solid var(--ink);margin-bottom:4px}
-#tabs button[data-go=goals]{font:400 18px var(--wide);color:var(--ink);-webkit-text-stroke:0}
+#tabs button:first-child{font:400 18px var(--wide);color:var(--ink);-webkit-text-stroke:0}
 #sig{flex:none;display:flex;align-items:center;gap:.45em;font:400 14px/1.35 var(--wide);white-space:nowrap}
 #logo{font:inherit;padding:4px 0;min-width:0;min-height:0}
 #sig a{color:var(--ink);text-decoration:none;padding:4px 0}
@@ -371,6 +371,7 @@ header>.r:first-child{height:47px;box-sizing:border-box;padding-bottom:6px;borde
 #tabs button:not(.m){color:var(--ink)}
 /* a small dot on the arrow when something is not in the shared storage yet */
 #rf{position:relative}#rf[data-s=lo]::after,#rf[data-s=bad]::after{content:"";position:absolute;right:-3px;top:7px;width:6px;height:6px;border-radius:50%;background:#c9a15a}#rf[data-s=bad]::after{background:#b4553d}
+#sig{margin-left:12px}@media(max-width:640px){#sig{margin-left:9px}}
 </style>
 <header>
 <div class="r"><div id="sig"><button id="logo" data-go="cover" title="Cover" aria-label="Designed By, back to the cover">Designed By</button><a href="https://www.instagram.com/konisiiik/" target="_blank" rel="noopener" title="Instagram">@konisiiik</a></div><span class="sp"></span><button id="find">Search</button><button id="today">Today</button><button id="bkb" type="button">Backup</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
@@ -564,9 +565,9 @@ function show(r,keep){if(!NM[r])r='cover';cur=r;ls('p27-at',r);
  const t=new Date(),in27=t.getFullYear()===2027,tm0=in27?t.getMonth():t.getFullYear()>2027?11:0;
  const cm=g===1?m:g===2?wkM(+r.slice(1)):-1,WK=i=>[...Array(53).keys()].filter(w=>wkM(w)===i),wn=(i,w)=>i?WK(i).indexOf(w)+1:w,cw=g===2?wn(cm,+r.slice(1)):0;
  const mto=i=>g===2?'w'+p2(WK(i).findLast(w=>wn(i,w)<=Math.max(cw,1))):`m${p2(i+1)}-${g===1?ms:'open'}`;
- $('#tabs').innerHTML=B('goals','2027',g===0)+PL.map((_,i)=>`<button class="m" data-go="${mto(i)}" aria-label="${MN[i]}" ${i===cm?'aria-current="true"':''}>${art(i)}${i+1}</button>`).join('')+B('recap','Review',g===3)+B('memo1','Notes',g===4);
- $('#sub').innerHTML=g===0?Y.map(a=>B(a,NM[a],a===r)).join(''):g===3?Z.map(a=>B(a,NM[a],a===r)).join(''):g===4?[1,2,3].map(i=>B('memo'+i,'Notes '+i,r==='memo'+i)).join(''):cm>=0?[['open','Opening'],['plan','Calendar'],['goals','Goals']].map(a=>B(`m${p2(cm+1)}-${a[0]}`,a[1],g===1&&a[0]===ms)).join('')+WK(cm).map(w=>B('w'+p2(w),'W'+wn(cm,w),g===2&&w===+r.slice(1))).join(''):'';
- $('#sub').classList.toggle('off',g<0);lineUp();
+ $('#tabs').innerHTML=B('cover','2027',g===0||r==='cover')+PL.map((_,i)=>`<button class="m" data-go="${mto(i)}" aria-label="${MN[i]}" ${i===cm?'aria-current="true"':''}>${art(i)}${i+1}</button>`).join('')+B('recap','Review',g===3)+B('memo1','Notes',g===4);
+ $('#sub').innerHTML=g===0||r==='cover'?Y.map(a=>B(a,NM[a],a===r)).join(''):g===3?Z.map(a=>B(a,NM[a],a===r)).join(''):g===4?[1,2,3].map(i=>B('memo'+i,'Notes '+i,r==='memo'+i)).join(''):cm>=0?[['open','Opening'],['plan','Calendar'],['goals','Goals']].map(a=>B(`m${p2(cm+1)}-${a[0]}`,a[1],g===1&&a[0]===ms)).join('')+WK(cm).map(w=>B('w'+p2(w),'W'+wn(cm,w),g===2&&w===+r.slice(1))).join(''):'';
+ $('#sub').classList.toggle('off',g<0&&r!=='cover');lineUp();
  const i=R.findIndex(a=>a[0]===r),pv=R[i-1],nx=R[i+1];
  for(const[b,a,f]of[['#prev',pv,'← '],['#next',nx,'']]){$(b).style.visibility=a?'':'hidden';if(a){const ar=`<svg class="ar" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5"/><path d="${f?'M20 14H8M12.5 9.5 8 14l4.5 4.5':'M8 14h12M15.5 9.5 20 14l-4.5 4.5'}"/></svg>`,tx=document.createElement('span');tx.textContent=a[1];$(b).replaceChildren(tx);$(b).insertAdjacentHTML(f?'afterbegin':'beforeend',ar);$(b).dataset.go=a[0]}}
  fill();if(r==='year'&&in27)$('#ys').scrollLeft=Math.max(0,tm0*94-80);
@@ -768,7 +769,8 @@ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',
 addEventListener('resize',paintG);
 /* guided tour: page, what to light up, creature, title, text */
 const TS=[['cover','',6,'Welcome','This is your planner for 2027. Take a short look around to see where things are and how they work. It takes about a minute.'],
-['cover','#tabs',0,'Find Your Way','This row stays the same on every page. 2027 holds the plans for the whole year, 1 to 12 are the months, Review is for looking back, and Notes is free space.'],
+['cover','#yp',11,'How Far Along','This bar shows how much of 2027 has passed. Its colors follow the temperature through the year, blue for the cold months and orange for the warm ones.'],
+['cover','#tabs',0,'Find Your Way','This row stays the same on every page. 2027 brings you back to the cover, where the row below opens your plans for the year. 1 to 12 are the months, Review is for looking back, and Notes is free space.'],
 ['goals','.gy .top2',3,'Start With One Word','Planning the year begins here. Choose the one word you want 2027 to be about. It moves into the center of the Mandala Chart by itself.'],
 ['goals','.gm',5,'Fill In The Mandala','Write eight themes around your word. Each theme then gets its own block, with room for eight things you could do. That makes 64 ideas.'],
 ['goals','.gy .gl',6,'Choose Your Ten Goals','When the chart is full, look through the 64 ideas and pick the ten that matter most. Write those down as your goals for the year.'],
@@ -777,7 +779,8 @@ const TS=[['cover','',6,'Welcome','This is your planner for 2027. Take a short l
 ['m01-plan','.mp',7,'Month Calendar','Give any day a title, like Picnic Day. Click a date to open its week.'],
 ['w01','.spread',4,'Week By Week','Write about each day, choose your three things for the week, and use the dotted page for anything else.'],
 ['m01-open','.webp',8,'Recap','Every day you give a title grows here as a cell. The more you write that day, the bigger it gets. Click it to open that week.'],
-['favorites','.spread',9,'Look Back','At the end of the year, open Review for your highlights, your favorites and the Wheel Of Life, which compares the start of the year with the end.'],
+['favorites','.spread',9,'Look Back','At the end of the year, open Review for the highlights of the year and your favorites, from the best month to the best book.'],
+['wheel','.page',6,'Wheel Of Life','Score eight parts of your life from 0 to 10, once at the start of the year and once at the end. The two shapes on the wheel show what has changed. Write down what you learned in Reflection.'],
 ['cover','#find,#today,#bkb,#info',11,'You’re Ready','Everything you type is saved automatically, but only in this browser. Press Backup now and then to keep a copy. Search looks through every page, Today opens this week, the round arrow saves right away, and the i shows this tour again.']];
 let tI=0,tFrom='',tIv=0;
 function tour1(){if(!get('cal/tour')&&!navigator.webdriver&&!$('dialog[open]'))tourGo()}
