@@ -385,7 +385,7 @@ nav.pg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}#prev{
 .tyw h2{margin:0;font:400 clamp(25px,5.4vw,68px)/1.15 var(--wide)}.tyw p{margin:0;max-width:34em;font-size:clamp(15px,1.3vw,18px);line-height:1.65;text-wrap:balance}
 #tyb{min-height:52px;padding:0 30px;margin-top:6px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:400 15px var(--wide)}
 #tyb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.tyw>*{opacity:0;transition:opacity 1.1s}.tyw h2{transition-delay:.9s}#ty1{transition-delay:1.9s}#ty2{transition-delay:3s}#tyb{visibility:hidden;transition:opacity 2s 7.4s,visibility 0s 7.4s}
+.tyw>*{opacity:0;transition:opacity 1.1s}.tyw h2{transition-delay:.9s}#ty1{transition-delay:1.9s}#ty2{transition-delay:3s}#tyb{visibility:hidden;transition:opacity 2s 9s,visibility 0s 9s}
 .go .tyw>*{opacity:1}.go #tyb{visibility:visible}.quiet .tyw>*{transition:none!important}
 @media(max-width:640px){#ty{--m:10px}.tyw{padding:12px 18px 0}}
 @media(max-height:520px){.tyw{inset:0;gap:10px}#tyb{min-height:42px}}
@@ -835,25 +835,29 @@ function tyLoad(){PL.forEach((_,i)=>tyImg(`art/m${p2(i+1)}.png`));tyImg('art/cel
 function tyOff(){cancelAnimationFrame(tyRaf);clearTimeout(tyT);$('#tour').classList.remove('end','go');$('#ty').hidden=true}
 function tyMake(W,H){let s=2027;const rnd=()=>(s=s*16807%2147483647)/2147483647,D=Math.min(165,Math.sqrt((W>640?.021:.0148)*W*H)),B=[];
  PL.forEach((_,i)=>B.push({m:i,d:D*1.24,r:D*.42}));for(let i=0;i<28;i++){const q=2+i%5,d=D*(.26+.06*(q-2)+.06*rnd());B.push({q,v:i%3,c:i%8,d,r:d*.43})}
- B.map(b=>[rnd(),b]).sort((a,b)=>a[0]-b[0]).forEach(([,b],i)=>{b.at=.95+i*.18;b.x=b.q===undefined?W*((b.m*5%12)+.3+.4*rnd())/12:b.r+rnd()*(W-2*b.r);b.y=-b.d;b.vx=0;b.vt=D*(.42+.14*rnd());b.vy=b.vt;b.xs=[b.x,...[...Array(12)].map(()=>b.r+rnd()*(W-2*b.r))];b.gap=D*(.22+.12*rnd());b.f=rnd()*6.3;b.a=(rnd()-.5)*(b.q?6:.9);b.w=(rnd()-.5)*(b.q?1.4:.7)});return B}
+ B.map(b=>[rnd(),b]).sort((a,b)=>a[0]-b[0]).forEach(([,b],i)=>{b.at=.7+i*.19;b.x=b.q===undefined?W*((b.m*5%12)+.3+.4*rnd())/12:b.r+rnd()*(W-2*b.r);b.y=-b.d;b.vx=0;b.vt=H*(.17+.05*rnd());b.vy=b.vt;b.xs=[b.x,...[...Array(12)].map(()=>b.r+rnd()*(W-2*b.r))];b.f=rnd()*6.3;b.a=(rnd()-.5)*(b.q?6:.9);b.w=(rnd()-.5)*(b.q?1.4:.7)});return B}
 function tyStep(B,W,H,t,dt){const L=B.filter(b=>b.at<=t);
- for(const b of L)if(b.t0===undefined){b.t0=t;const top=x=>L.reduce((m,o)=>o===b||o.t0===undefined||Math.abs(o.x-x)>=o.r+b.r?m:Math.min(m,o.y-Math.sqrt((o.r+b.r)**2-(o.x-x)**2)),H-b.r);let y=-1;for(const x of b.xs){const v=top(x);if(v>y){y=v;b.x=x}}b.y=y-b.gap;b.vx=0}
+ for(const b of L)if(b.ty===undefined){const top=x=>L.reduce((m,o)=>{const y=o.s?o.y:o.ty;return y===undefined||Math.abs(o.x-x)>=o.r+b.r?m:Math.min(m,y-Math.sqrt((o.r+b.r)**2-(o.x-x)**2))},H-b.r);let y=-1e9;for(const x of b.xs){const v=top(x);if(v>y){y=v;b.x=x}}b.ty=y;b.y=-b.d*.6}
  for(const b of L){b.px=b.x;b.py=b.y;if(b.z){b.on=1;continue}if(b.on)b.vy+=1100*dt;else b.vy+=(b.vt-b.vy)*Math.min(1,4*dt);if(!b.on)b.vx+=(Math.sin(t*1.1+b.f)*7-b.vx)*Math.min(1,3*dt);b.x+=b.vx*dt;b.y+=b.vy*dt;b.on=0}
- for(let k=0;k<6;k++){for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],x=b.x-a.x,y=b.y-a.y,R=a.r+b.r,d2=x*x+y*y;if(d2>=R*R||!d2)continue;const d=Math.sqrt(d2),o=(R-d)/d*.3,ma=a.r*a.r,mb=b.r*b.r,f=a.z?0:b.z?1:mb/(ma+mb);if(a.z&&b.z)continue;a.x-=x*o*f;a.y-=y*o*f;b.x+=x*o*(1-f);b.y+=y*o*(1-f);a.on=b.on=1}
-  for(const b of L){if(b.z)continue;if(b.y>H-b.r){b.y=H-b.r;b.on=1}b.x=Math.max(b.r,Math.min(W-b.r,b.x))}}
+ for(let k=0;k<6;k++){for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],x=b.x-a.x,y=b.y-a.y,R=a.r+b.r,d2=x*x+y*y;if(d2>=R*R||!d2||!(a.s||b.s))continue;const d=Math.sqrt(d2),o=(R-d)/d*.3,ma=a.r*a.r,mb=b.r*b.r,f=a.z?0:b.z?1:mb/(ma+mb);if(a.z&&b.z)continue;a.x-=x*o*f;a.y-=y*o*f;b.x+=x*o*(1-f);b.y+=y*o*(1-f);a.on=b.on=a.s=b.s=1}
+  for(const b of L){if(b.z)continue;if(b.y>H-b.r){b.y=H-b.r;b.on=b.s=1}b.x=Math.max(b.r,Math.min(W-b.r,b.x))}}
+ // two that overlapped in the air part gently, never with a jolt
+ for(const b of L){const x=b.x-b.px,y=b.y-b.py,d=Math.hypot(x,y),m=(b.s?Math.min(b.vt,110):b.vt*1.2)*dt;if(!b.z&&d>m){b.x=b.px+x*m/d;b.y=b.py+y*m/d}}
  let go=L.length<B.length;for(const b of L){if(b.z)continue;b.still=b.on&&Math.hypot(b.x-b.px,b.y-b.py)<5.5*dt?(b.still||0)+1:0;if(b.still>30){b.z=1;b.w=0;continue}b.vx=Math.max(-45,Math.min(45,(b.x-b.px)/dt));b.vy=Math.max(-12,Math.min(b.vt,(b.y-b.py)/dt));if(b.on){b.vx*=.8;b.vy*=.7;b.w=b.w*.9+b.vx/b.r*.1}if(Math.abs(b.w)<.04)b.w=0;b.a+=b.w*dt;go=true}return go}
-function tyDraw(B,x,W,H,t){x.clearRect(0,0,W,H);for(const b of B){if(b.at>t)continue;x.save();x.translate(b.x,b.y);x.rotate(b.a);const u=Math.min(1,(t-(b.t0??t))/.9),z=.72+.28*(1-(1-u)**3);x.globalAlpha=u;x.scale(z,z);const h=b.d/2;
+// while a piece floats behind the words it turns pale, so they stay easy to read
+function tyPale(b,w){if(b.s||!w)return 1;const h=b.d*.5,g=Math.max(w.l-b.x,b.x-w.r,w.t-b.y,b.y-w.b)-h;return .26+.74*Math.max(0,Math.min(1,g/40+.5))}
+function tyDraw(B,x,W,H,t,w){x.clearRect(0,0,W,H);for(const b of B){if(b.at>t)continue;x.save();x.translate(b.x,b.y);x.rotate(b.a);b.u=(b.u??1)+(tyPale(b,w)-(b.u??1))*.09;x.globalAlpha=b.u;const h=b.d/2;
   if(b.q===undefined){const i=tyImg(`art/m${p2(b.m+1)}.png`);if(i.complete&&i.naturalWidth)x.drawImage(i,-h,-h,b.d,b.d)}
   else{const i=tyImg('art/cell.png'),T=CT[b.q],y=CT.slice(0,b.q).reduce((a,c)=>a+c,0);if(i.complete&&i.naturalWidth)x.drawImage(i,(b.c*3+b.v)*T,y,T,T,-h,-h,b.d,b.d)}
   x.restore()}}
 function tyRun(now){cancelAnimationFrame(tyRaf);const y=$('#ty'),c=$('#tyc'),W=y.clientWidth,H=y.clientHeight,k=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');y.style.setProperty('--w',W+'px');y.style.setProperty('--h',H+'px');c.width=W*k;c.height=H*k;x.scale(k,k);
- const B=tyMake(W,H),dt=1/90;let t=0,last=0,calm=0;
- if(now){for(;t<18;t+=dt)tyStep(B,W,H,t,dt);tyDraw(B,x,W,H,t);for(const i of Object.values(tyI))if(!i.complete)i.addEventListener('load',()=>{if(!y.hidden)tyDraw(B,x,W,H,t)},{once:true});return}
- const f=n=>{if(last){let go=false;for(let e=Math.min(.05,(n-last)/1000);e>0;e-=dt){go=tyStep(B,W,H,t,dt)||go;t+=dt}calm=go?0:calm+1}last=n;tyDraw(B,x,W,H,t);if(calm<20&&t<24)tyRaf=requestAnimationFrame(f)};tyRaf=requestAnimationFrame(f)}
+ const B=tyMake(W,H),dt=1/90;q=$('.tyw'),K=[...q.children],w={l:q.offsetLeft+Math.min(...K.map(e=>e.offsetLeft)),r:q.offsetLeft+Math.max(...K.map(e=>e.offsetLeft+e.offsetWidth)),t:q.offsetTop+K[0].offsetTop,b:q.offsetTop+K[3].offsetTop+K[3].offsetHeight};let t=0,last=0,calm=0;
+ if(now){for(;t<26;t+=dt)tyStep(B,W,H,t,dt);tyDraw(B,x,W,H,t);for(const i of Object.values(tyI))if(!i.complete)i.addEventListener('load',()=>{if(!y.hidden)tyDraw(B,x,W,H,t)},{once:true});return}
+ const f=n=>{if(last){let go=false;for(let e=Math.min(.05,(n-last)/1000);e>0;e-=dt){go=tyStep(B,W,H,t,dt)||go;t+=dt}calm=go?0:calm+1}last=n;tyDraw(B,x,W,H,t,w);if((calm<20||B.some(b=>b.u<.98))&&t<30)tyRaf=requestAnimationFrame(f)};tyRaf=requestAnimationFrame(f)}
 function tyOn(p){const T=$('#tour'),y=$('#ty'),a=$('#tc').getBoundingClientRect(),quiet=still.matches;tyOff();const[u,v]=p.split('\n\n');$('#ty1').textContent=u;$('#ty2').textContent=v;
  T.classList.add('end');T.classList.toggle('quiet',quiet);y.hidden=false;scrollTo(0,0);const z=y.getBoundingClientRect();tyRun(quiet);
  if(!quiet&&a.width)y.animate([{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'},{left:z.left+'px',top:z.top+'px',width:z.width+'px',height:z.height+'px'}],{duration:950,easing:'cubic-bezier(.7,0,.15,1)'});
- y.focus({preventScroll:true});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!y.hidden)T.classList.add('go')}));tyT=setTimeout(()=>$('#tyb').focus({preventScroll:true}),quiet?50:9600)}
+ y.focus({preventScroll:true});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!y.hidden)T.classList.add('go')}));tyT=setTimeout(()=>$('#tyb').focus({preventScroll:true}),quiet?50:11200)}
 function tyEnd(){const T=$('#tour');if(T.dataset.out)return;T.dataset.out=1;tPage(tFrom);scrollTo(0,0);const q=still.matches,w=$('.tyw').animate([{opacity:1},{opacity:0}],{duration:q?150:550,easing:'ease-out',fill:'forwards'}),a=T.animate([{opacity:1},{opacity:0}],{delay:q?0:350,duration:q?250:1300,easing:'ease-in-out',fill:'both'});a.onfinish=()=>{T.close();a.cancel();w.cancel();delete T.dataset.out}}
 $('#tyb').onclick=tyEnd;$('#tour').addEventListener('cancel',e=>{if(!$('#ty').hidden){e.preventDefault();tyEnd()}});$('#tour').addEventListener('close',tyOff);
 addEventListener('resize',()=>{if(!$('#ty').hidden)tyRun(true)});
