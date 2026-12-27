@@ -346,6 +346,10 @@ header button[aria-current]:not(.m){font-weight:inherit;-webkit-text-stroke:.35p
 @media(prefers-reduced-motion:reduce){#th{transition:none}}
 @media(max-width:640px){header>.r:first-child button{padding:0 7px}header>.r:first-child #info{padding:0 0 0 6px}#st{font-size:12px;line-height:15px}}
 @media(max-width:640px){header>.r:first-child{height:40px}#st{font-size:11px;line-height:13px}}
+#td{--k:#8aa6bd;margin:0 0 18px;border:1px solid var(--line);padding:12px;font-size:13px}#td[hidden]{display:none}#td .r1{display:flex;align-items:center;gap:8px}#td i{flex:none;box-sizing:border-box;display:block}#td .q{width:16px;height:16px;background:var(--k)}#td u{text-underline-offset:3px}
+#td .pn{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:9px 10px}#td .k{width:14px;height:14px;border:1.5px solid var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.7 5.1 4.1 7.5 8.3 2.5' fill='none' stroke='%2314120f' stroke-width='1.3'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#ts{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:34px;height:18px;margin-left:8px;border:1px solid var(--ink);border-radius:9px;transition:background .2s}#ts::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--ink);transition:left .2s}#ts[aria-checked=true]{background:var(--k)}#ts[aria-checked=true]::after{left:18px}#ts:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#te{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}#te i{width:8px;height:8px;margin:0 4px;background:var(--k)}#te.on i{width:16px;height:16px;margin:0;background:none;border:1.5px solid var(--k)}
 </style>
 <header>
 <div class="r"><button id="logo" data-go="cover">2027</button><span class="sp"></span><small id="st" role="status">Connecting</small><button id="rf" type="button" hidden title="Refresh Google Calendar" aria-label="Refresh Google Calendar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75M13.4 1.6v3.2h-3.2"/></svg><span>Refresh</span></button><button id="bkb" type="button">Backup</button><button id="find">Search</button><button id="today">Today</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
@@ -354,7 +358,7 @@ header button[aria-current]:not(.m){font-weight:inherit;-webkit-text-stroke:.35p
 <div id="gb" hidden><small id="gs" role="status"></small><button id="gr">Refresh</button></div>
 <main id="app"></main>
 <nav class="pg" aria-label="Turn pages"><button id="prev"></button><button id="next"></button></nav>
-<dialog id="tour" aria-labelledby="tt" aria-describedby="tp"><div id="th"></div><div id="tc"><div class="tq"><i class="art" id="ta"></i><h2 id="tt"></h2></div><p id="tp" aria-live="polite"></p><div class="tb"><button type="button" id="tx">Skip</button><small id="tn"></small><button type="button" id="tk">Back</button><button type="button" id="tg">Next</button></div></div></dialog>
+<dialog id="tour" aria-labelledby="tt" aria-describedby="tp"><div id="th"></div><div id="tc"><div class="tq"><i class="art" id="ta"></i><h2 id="tt"></h2></div><p id="tp" aria-live="polite"></p><div id="td" hidden><div class="r1"><i class="q"></i><u>Work</u><span class="pn"><i class="k"></i>Checkbox<button type="button" id="ts" role="switch" aria-checked="true" aria-label="Checkbox"></button></span></div><div id="te" class="on"><i></i>Client Review</div></div><div class="tb"><button type="button" id="tx">Skip</button><small id="tn"></small><button type="button" id="tk">Back</button><button type="button" id="tg">Next</button></div></div></dialog>
 <dialog id="dlg"><form method="dialog"><input id="q" placeholder="Search the whole planner" aria-label="Search the whole planner" autocomplete="off"><button>Close</button></form><div id="hits"></div><p style="padding:6px 16px"><button id="gc" type="button" style="min-height:40px;color:var(--soft)">Google Calendar Settings</button></p></dialog>
 <dialog id="ed" aria-labelledby="edt"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 id="edt"></h2><button style="min-height:48px">Close</button></form><div class="ge" id="edl"></div></dialog>
 <dialog id="bkd" aria-label="Backup"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 style="font-size:17px">Backup</h2><button style="min-height:48px">Close</button></form>
@@ -748,11 +752,11 @@ function tourGo(){tFrom=cur;$('#tour').showModal();tStep(0);clearInterval(tIv);t
 function tPage(r){if(cur===r)return;try{history.replaceState(null,'','#'+r)}catch{}show(r)}
 function tStep(i){tI=i;const[r,q,a,t,p]=TS[i],end=i===TS.length-1;tPage(r);
  $('#ta').style.setProperty('--i',`var(--a-m${p2(a+1)})`);$('#tt').textContent=t;$('#tp').textContent=p;$('#tn').textContent=`${i+1} / ${TS.length}`;
- $('#tk').style.visibility=i?'':'hidden';$('#tx').style.visibility=end?'hidden':'';$('#tg').textContent=end?'Done':i?'Next':'Start';
- const e=q&&$(q);if(e&&innerWidth<=640&&!e.closest('header'))scrollTo(0,e.getBoundingClientRect().top+scrollY-12);else scrollTo(0,0);
+ $('#td').hidden=q!=='#lg';$('#tk').style.visibility=i?'':'hidden';$('#tx').style.visibility=end?'hidden':'';$('#tg').textContent=end?'Done':i?'Next':'Start';
+ const e=q&&$(q);if(e&&innerWidth<=640&&!e.closest('header'))scrollTo(0,e.getBoundingClientRect().top+scrollY-12);else{scrollTo(0,0);if(e){const x=e.getBoundingClientRect();if(x.bottom>innerHeight-24&&x.height<innerHeight/2)scrollTo(0,x.bottom-innerHeight+24)}}
  tPlace();$('#tg').focus({preventScroll:true})}
 function tPlace(){const q=TS[tI][1],h=$('#th'),c=$('#tc'),W=innerWidth,H=innerHeight,g=14,many=q.includes(','),w=c.offsetWidth,k=c.offsetHeight;
- const b=(q?many?$$(q):[$(q)]:[]).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(x=>x.width);
+ const b=(q?many?$$(q):[$(q)]:[]).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(x=>x.width&&x.height);
  let x=(W-w)/2,y=(H-k)/2;h.classList.toggle('no',!b.length);
  if(b.length){const o=6,l=Math.max(4,Math.min(...b.map(a=>a.left))-o),r=Math.min(W-4,Math.max(...b.map(a=>a.right))+o),t=Math.max(4,Math.min(...b.map(a=>a.top))-o),d=Math.min(H-4,Math.max(...b.map(a=>a.bottom))+o);
   h.style.left=l+'px';h.style.top=t+'px';h.style.width=Math.max(0,r-l)+'px';h.style.height=Math.max(0,d-t)+'px';
@@ -765,6 +769,7 @@ function tPlace(){const q=TS[tI][1],h=$('#th'),c=$('#tc'),W=innerWidth,H=innerHe
  c.style.left=Math.round(x)+'px';c.style.top=Math.round(y)+'px'}
 $('#tg').onclick=()=>{if(tI<TS.length-1)tStep(tI+1);else $('#tour').close()};
 $('#tk').onclick=()=>tStep(Math.max(0,tI-1));$('#tx').onclick=()=>$('#tour').close();$('#info').onclick=tourGo;
+$('#ts').onclick=()=>{const o=$('#ts').getAttribute('aria-checked')!=='true';$('#ts').setAttribute('aria-checked',o);$('#te').classList.toggle('on',o)};
 $('#tour').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&tI<TS.length-1)tStep(tI+1);if(e.key==='ArrowLeft'&&tI)tStep(tI-1)});
 $('#tour').addEventListener('close',()=>{clearInterval(tIv);tPage(tFrom);scrollTo(0,0);if(!get('cal/tour'))put('cal/tour',1)});
 addEventListener('scroll',()=>{if($('#tour').open)tPlace()},{passive:true});addEventListener('resize',()=>{if($('#tour').open)tPlace()});
