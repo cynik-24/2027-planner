@@ -30,7 +30,19 @@ Only in your browser, on your computer. The planner never sends anything anywher
 
 That also means nobody can recover it for you. Clearing your browser's data erases it, and a private window forgets it when closed. **Press Backup at the top of the planner now and then.** You get one file with all your words and photos. Restore it from the same place, also on another computer or browser.
 
-Save a backup before you move or rename the planner file, or replace it with a newer version. Some browsers treat that as a new, empty planner.
+Save a backup before you move or rename the planner file. Some browsers treat that as a new, empty planner.
+
+### Getting a newer version
+
+The file you have does not update by itself. When there is a new version here:
+
+1. Open your planner and press **Backup**, then **Save Backup**.
+2. Download the new version, unzip it and open it.
+3. If your pages are empty, press **Backup**, then **Restore From Backup**, and choose the file from step 1.
+
+In Chrome on the same computer your pages are usually there already.
+
+Found a problem? Use **Report A Problem** at the foot of any page. It copies your message and opens an Instagram chat with the designer.
 
 ### License
 
@@ -62,7 +74,19 @@ Free for personal use. Please don't sell it or repost it; share the link to this
 
 所以弄丟了也沒有人能幫你找回來。清除瀏覽器資料，內容就會消失；用無痕視窗寫的內容，關掉就不見了。**請偶爾按一下手帳上方的 Backup**，會下載一個備份檔，文字和照片都在裡面。要還原也在同一個地方，換電腦或換瀏覽器也可以用。
 
-要移動手帳檔案、改檔名，或換成新版本之前，請先備份。有些瀏覽器會把它當成一本新的空白手帳。
+要移動手帳檔案或改檔名之前，請先備份。有些瀏覽器會把它當成一本新的空白手帳。
+
+### 換成新版本
+
+你下載的檔案不會自動更新。這裡有新版本時：
+
+1. 打開你的手帳，按 **Backup**，再按 **Save Backup**。
+2. 下載新版本，解壓縮後打開。
+3. 如果頁面是空白的，按 **Backup**，再按 **Restore From Backup**，選第 1 步存的檔案。
+
+在同一台電腦用 Chrome 的話，內容通常會直接出現。
+
+遇到問題可以按每頁最下面的 **Report A Problem**，它會複製你寫的內容，並打開和設計者的 Instagram 對話。
 
 ### 授權
 
