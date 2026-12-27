@@ -379,6 +379,18 @@ header>.r:first-child{height:47px;box-sizing:border-box;padding-bottom:6px;borde
 #ro{justify-self:start;display:flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:14px}
 nav.pg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}#prev{justify-self:start}#next{justify-self:end}
 @media(max-width:640px){nav.pg{grid-template-columns:auto auto;justify-content:space-between;row-gap:8px}#prev{text-align:left}#next{text-align:right}#rp{grid-row:2;grid-column:1/3;justify-self:center}}
+/* the tour's closing page */
+#ty{--m:19px;position:absolute;left:var(--m);top:var(--m);width:calc(100% - 2*var(--m));height:calc(100% - 2*var(--m));box-sizing:border-box;overflow:hidden;background:var(--paper);border:1.5px solid var(--ink);outline:0}#ty[hidden]{display:none}
+#tour.end #th,#tour.end #tc{visibility:hidden}#tour.end{background:var(--desk);animation:tybg .8s}@keyframes tybg{from{background:#14120f80}}#tour.quiet.end{animation:none}
+.tyi{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);translate:-50% -50%}#tyc{position:absolute;inset:0;width:100%;height:100%}
+.tyw{position:absolute;inset:0 0 27%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.6vh,26px);padding:16px 24px 0;text-align:center}
+.tyw h2{margin:0;font:400 clamp(25px,5.4vw,68px)/1.15 var(--wide)}.tyw p{margin:0;max-width:34em;font-size:clamp(15px,1.3vw,18px);line-height:1.65;text-wrap:balance}
+#tyb{min-height:52px;padding:0 30px;margin-top:6px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:400 15px var(--wide)}
+#tyb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tyw>*{opacity:0;transition:opacity 1.1s}.tyw h2{transition-delay:.9s}#ty1{transition-delay:1.9s}#ty2{transition-delay:3s}#tyb{visibility:hidden;transition:opacity 1.8s 4.4s,visibility 0s 4.4s}
+.go .tyw>*{opacity:1}.go #tyb{visibility:visible}.quiet .tyw>*{transition:none!important}
+@media(max-width:640px){#ty{--m:10px}.tyw{padding:12px 18px 0}}
+@media(max-height:520px){.tyw{inset:0;gap:10px}#tyb{min-height:42px}}
 </style>
 <header>
 <div class="r"><div id="sig"><button id="logo" data-go="cover" title="Cover" aria-label="Designed By, back to the cover">Designed By</button><a href="https://www.instagram.com/konisiiik/" target="_blank" rel="noopener" title="Instagram">@konisiiik</a></div><span class="sp"></span><button id="find">Search</button><button id="today">Today</button><button id="bkb" type="button">Backup</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
@@ -388,7 +400,7 @@ nav.pg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}#prev{
 <div id="gb" hidden><small id="gs" role="status"></small><button id="gr">Refresh</button></div>
 <main id="app"></main>
 <nav class="pg" aria-label="Turn pages"><button id="prev"></button><button id="rp" type="button">Report A Problem</button><button id="next"></button></nav>
-<dialog id="tour" aria-labelledby="tt" aria-describedby="tp"><div id="th"></div><div id="tc"><div class="tq"><i class="art" id="ta"></i><h2 id="tt"></h2></div><p id="tp" aria-live="polite"></p><div id="td" hidden><div class="r1"><i class="q"></i><u>Work</u><span class="pn"><i class="k"></i>Checkbox<button type="button" id="ts" role="switch" aria-checked="true" aria-label="Checkbox"></button></span></div><div id="te" class="on"><i></i>Client Review</div></div><div class="tb"><button type="button" id="tx">Skip</button><small id="tn"></small><button type="button" id="tk">Back</button><button type="button" id="tg">Next</button></div></div></dialog>
+<dialog id="tour" aria-labelledby="tt" aria-describedby="tp"><div id="ty" tabindex="-1" hidden><div class="tyi"><canvas id="tyc" aria-hidden="true"></canvas><div class="tyw"><h2>A Beautiful Year</h2><p id="ty1"></p><p id="ty2"></p><button type="button" id="tyb">Begin 2027</button></div></div></div><div id="th"></div><div id="tc"><div class="tq"><i class="art" id="ta"></i><h2 id="tt"></h2></div><p id="tp" aria-live="polite"></p><div id="td" hidden><div class="r1"><i class="q"></i><u>Work</u><span class="pn"><i class="k"></i>Checkbox<button type="button" id="ts" role="switch" aria-checked="true" aria-label="Checkbox"></button></span></div><div id="te" class="on"><i></i>Client Review</div></div><div class="tb"><button type="button" id="tx">Skip</button><small id="tn"></small><button type="button" id="tk">Back</button><button type="button" id="tg">Next</button></div></div></dialog>
 <dialog id="dlg"><form method="dialog"><input id="q" placeholder="Search the whole planner" aria-label="Search the whole planner" autocomplete="off"><button>Close</button></form><div id="hits"></div></dialog>
 <dialog id="ed" aria-labelledby="edt"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 id="edt"></h2><button style="min-height:48px">Close</button></form><div class="ge" id="edl"></div></dialog>
 <dialog id="rd" aria-labelledby="rdt"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 id="rdt">Report A Problem</h2><button style="min-height:48px">Close</button></form><div id="rb"><label for="rx">What went wrong? What did you expect instead?</label><textarea id="rx" rows="5" maxlength="900"></textarea><small id="ri"></small><a id="ro" href="https://ig.me/m/konisiiik" target="_blank" rel="noopener">Copy And Open Instagram</a><small id="rs" role="status"></small></div></dialog>
@@ -448,7 +460,8 @@ function ui(){const d=$('#bkd'),msg=t=>{$('#bkm').textContent=t||''},last=()=>{l
  pick.onchange=async()=>{const f=pick.files[0];if(!f)return;next=check(await f.text().catch(()=>''));if(!next){msg('That isn’t a 2027 Planner backup');return}$('#bkw').textContent=`This replaces everything in this planner with the backup${next.when?' from '+next.when:''}. It can’t be undone.`;ask(true)};
  $('#bkx').onclick=()=>{next=null;ask(false)};
  $('#bky').onclick=async()=>{try{await restore(next);location.reload()}catch{ask(false);msg('Couldn’t restore, nothing was changed')}}}
-return{ok,read,write,now,saved,photos,photo,ui}})();
+const pic=n=>getComputedStyle(document.documentElement).getPropertyValue('--a-'+n.slice(4,-4)).trim().replace(/^url\(["']?|["']?\)$/g,'');
+return{pic,ok,read,write,now,saved,photos,photo,ui}})();
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],p2=n=>String(n).padStart(2,'0'),rg=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['January','February','March','April','May','June','July','August','September','October','November','December'],SM=MN.map(x=>x.slice(0,3));
@@ -800,7 +813,7 @@ let tI=0,tFrom='',tIv=0;
 function tour1(){if(!get('cal/tour')&&!navigator.webdriver&&!$('dialog[open]'))tourGo()}
 function tourGo(){tFrom=cur;$('#tour').showModal();tStep(0);clearInterval(tIv);tIv=setInterval(tPlace,200)}
 function tPage(r){if(cur===r)return;try{history.replaceState(null,'','#'+r)}catch{}show(r)}
-function tStep(i){tI=i;const[r,q,a,t,p]=TS[i],end=i===TS.length-1;tPage(r);
+function tStep(i){tI=i;const[r,q,a,t,p]=TS[i],end=i===TS.length-1;tPage(r);if(i>TS.length-4)tyLoad();if(end)return tyOn(p);tyOff();
  $('#ta').style.setProperty('--i',`var(--a-m${p2(a+1)})`);$('#tt').textContent=t;$('#tp').textContent=p;$('#tn').textContent=`${i+1} / ${TS.length}`;
  $('#td').hidden=q!=='#lg';$('#tk').style.visibility=i?'':'hidden';$('#tx').style.visibility=end?'hidden':'';$('#tg').textContent=end?'Begin 2027':i?'Next':'Start';
  const e=q&&$(q);if(e&&innerWidth<=640&&!e.closest('header'))scrollTo(0,e.getBoundingClientRect().top+scrollY-12);else{scrollTo(0,0);if(e){const x=e.getBoundingClientRect();if(x.bottom>innerHeight-24&&x.height<innerHeight/2)scrollTo(0,x.bottom-innerHeight+24)}}
@@ -823,6 +836,32 @@ $('#ts').onclick=()=>{const o=$('#ts').getAttribute('aria-checked')!=='true';$('
 $('#tour').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&tI<TS.length-1)tStep(tI+1);if(e.key==='ArrowLeft'&&tI)tStep(tI-1)});
 $('#tour').addEventListener('close',()=>{clearInterval(tIv);tPage(tFrom);scrollTo(0,0);if(!get('cal/tour'))put('cal/tour',1)});
 addEventListener('scroll',()=>{if($('#tour').open)tPlace()},{passive:true});addEventListener('resize',()=>{if($('#tour').open)tPlace()});
+/* the tour's closing page: the card's frame opens to the whole window, creatures and cells fall and pile up, the button comes last */
+let tyRaf=0,tyT=0,tyB=[];const tyI={};
+const tyImg=n=>tyI[n]??=Object.assign(new Image(),{src:P27.pic(n)});
+function tyLoad(){PL.forEach((_,i)=>tyImg(`art/m${p2(i+1)}.png`));tyImg('art/cell.png')}
+function tyOff(){cancelAnimationFrame(tyRaf);clearTimeout(tyT);$('#tour').classList.remove('end','go');$('#ty').hidden=true}
+function tyMake(W,H){let s=2027;const rnd=()=>(s=s*16807%2147483647)/2147483647,D=Math.min(165,Math.sqrt((W>640?.021:.0148)*W*H)),B=[];
+ PL.forEach((_,i)=>B.push({m:i,d:D*1.24,r:D*.42}));for(let i=0;i<28;i++){const q=2+i%5,d=D*(.26+.06*(q-2)+.06*rnd());B.push({q,v:i%3,c:i%8,d,r:d*.43})}
+ B.map(b=>[rnd(),b]).sort((a,b)=>a[0]-b[0]).forEach(([,b],i)=>{b.at=.55+i*.075;b.x=b.q===undefined?W*((b.m*5%12)+.3+.4*rnd())/12:b.r+rnd()*(W-2*b.r);b.y=-b.d;b.vx=(rnd()-.5)*90;b.vy=60;b.a=(rnd()-.5)*(b.q?6:.9);b.w=(rnd()-.5)*(b.q?5:2.2)});return B}
+function tyStep(B,W,H,t,dt){const L=B.filter(b=>b.at<=t);for(const b of L){b.vy+=1500*dt;b.px=b.x;b.py=b.y;b.x+=b.vx*dt;b.y+=b.vy*dt;b.on=0}
+ for(let k=0;k<6;k++){for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],x=b.x-a.x,y=b.y-a.y,R=a.r+b.r,d2=x*x+y*y;if(d2>=R*R||!d2)continue;const d=Math.sqrt(d2),o=(R-d)/d,ma=a.r*a.r,mb=b.r*b.r,f=mb/(ma+mb);a.x-=x*o*f;a.y-=y*o*f;b.x+=x*o*(1-f);b.y+=y*o*(1-f);a.on=b.on=1}
+  for(const b of L){if(b.y>H-b.r){b.y=H-b.r;b.on=1}b.x=Math.max(b.r,Math.min(W-b.r,b.x))}}
+ let go=L.length<B.length;for(const b of L){b.vx=(b.x-b.px)/dt;b.vy=Math.max(-160,(b.y-b.py)/dt);if(b.on){b.vx*=.93;b.vy*=.96;b.w=b.w*.86+b.vx/b.r*.09}if(Math.abs(b.w)<.04)b.w=0;b.a+=b.w*dt;if(Math.abs(b.vx)+Math.abs(b.vy)>9)go=true}return go}
+function tyDraw(B,x,W,H,t){x.clearRect(0,0,W,H);for(const b of B){if(b.at>t)continue;x.save();x.translate(b.x,b.y);x.rotate(b.a);const h=b.d/2;
+  if(b.q===undefined){const i=tyImg(`art/m${p2(b.m+1)}.png`);if(i.complete&&i.naturalWidth)x.drawImage(i,-h,-h,b.d,b.d)}
+  else{const i=tyImg('art/cell.png'),T=CT[b.q],y=CT.slice(0,b.q).reduce((a,c)=>a+c,0);if(i.complete&&i.naturalWidth)x.drawImage(i,(b.c*3+b.v)*T,y,T,T,-h,-h,b.d,b.d)}
+  x.restore()}}
+function tyRun(now){cancelAnimationFrame(tyRaf);const y=$('#ty'),c=$('#tyc'),W=y.clientWidth,H=y.clientHeight,k=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');y.style.setProperty('--w',W+'px');y.style.setProperty('--h',H+'px');c.width=W*k;c.height=H*k;x.scale(k,k);
+ const B=tyMake(W,H),dt=1/90;let t=0,last=0,calm=0;
+ if(now){for(;t<9;t+=dt)tyStep(B,W,H,t,dt);tyDraw(B,x,W,H,t);for(const i of Object.values(tyI))if(!i.complete)i.addEventListener('load',()=>{if(!y.hidden)tyDraw(B,x,W,H,t)},{once:true});return}
+ const f=n=>{if(last){let go=false;for(let e=Math.min(.05,(n-last)/1000);e>0;e-=dt){go=tyStep(B,W,H,t,dt)||go;t+=dt}calm=go?0:calm+1}last=n;tyDraw(B,x,W,H,t);if(calm<20&&t<14)tyRaf=requestAnimationFrame(f)};tyRaf=requestAnimationFrame(f)}
+function tyOn(p){const T=$('#tour'),y=$('#ty'),a=$('#tc').getBoundingClientRect(),quiet=still.matches;tyOff();const[u,v]=p.split('\n\n');$('#ty1').textContent=u;$('#ty2').textContent=v;
+ T.classList.add('end');T.classList.toggle('quiet',quiet);y.hidden=false;scrollTo(0,0);const z=y.getBoundingClientRect();tyRun(quiet);
+ if(!quiet&&a.width)y.animate([{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'},{left:z.left+'px',top:z.top+'px',width:z.width+'px',height:z.height+'px'}],{duration:950,easing:'cubic-bezier(.7,0,.15,1)'});
+ y.focus({preventScroll:true});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!y.hidden)T.classList.add('go')}));tyT=setTimeout(()=>$('#tyb').focus({preventScroll:true}),quiet?50:6200)}
+$('#tyb').onclick=()=>$('#tour').close();$('#tour').addEventListener('close',tyOff);
+addEventListener('resize',()=>{if(!$('#ty').hidden)tyRun(true)});
 show(location.hash.slice(1)||ls('p27-at')||'cover');say(P27.saved(P27.ok));P27.ui();tour1();
 // the same planner open in a second tab
 addEventListener('storage',e=>{if(e.key!=='p27')return;P=P27.read()||{};for(const d in S)delete S[d];for(const d in P)S[d]={...P[d]};fill()});
