@@ -357,30 +357,46 @@ header>.r:first-child{height:47px;box-sizing:border-box;padding-bottom:6px;borde
 #sig a{color:var(--ink);text-decoration:none;padding:4px 0}
 #sig a:hover,#sig a:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 @media(max-width:640px){#sig{display:block;font-size:11px}#logo,#sig a{display:block;padding:1px 0;text-align:left}}
+#st,#find,#today,#info,#rf{order:0}
+#st{display:flex;align-items:center;gap:7px;min-width:0;margin-left:14px;padding:0;text-align:left;font-size:11.5px;color:var(--soft);white-space:nowrap}
+#st i{flex:none;width:7px;height:7px;box-sizing:border-box;border-radius:50%;background:#7f9a7a}
+#st.on i{background:none;border:1.5px solid var(--soft)}#st.lo i{background:#c9a15a}#st.bad i{background:#b4553d}#st.bad{color:var(--ink)}
+#rw{gap:12px}#rw #sub{flex:1;min-width:0}#rw #rf{flex:none;padding-right:0}#rf[hidden]{display:none}
+#sb{display:none}
+#gdt{font-size:17px;margin:0}
+#gct{display:flex;align-items:center;gap:16px;padding:16px;border-bottom:1px solid var(--hair)}#gct>div{flex:1;display:grid;gap:4px;justify-items:start}#gct b{font-weight:500}#gct a{color:var(--ink);font-size:13px;text-underline-offset:3px;padding:4px 0}#gct a[hidden]{display:none}
+#gcb{min-height:40px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:14px;flex:none}#gcb[hidden]{display:none}#gcb:disabled{opacity:.5}
+#gcs p{padding:14px 16px 6px;font-size:13px}
+@media(max-width:640px){#st{margin-left:8px}#st span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#sb:not([hidden]){display:block;padding:6px 16px 0;font-size:12px;color:#a2452f}
+header>.r:first-child{gap:0}header>.r:first-child button{padding:0 6px;font-size:14px}#rw #rf{margin:0;min-width:34px;justify-content:flex-end}}
+#rw #rf{min-width:40px;justify-content:flex-end}#rf span{position:absolute;width:1px;height:1px;min-width:0;overflow:hidden;clip-path:inset(50%)}#rf svg{width:17px;height:17px}
+#rf .dn,#rf.ok path:not(.dn){display:none}#rf.ok .dn{display:inline}
+#rw #rf svg{width:20px;height:20px;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 50%}
+#tabs button:not(.m){color:var(--ink)}
 </style>
 <header>
-<div class="r"><div id="sig"><button id="logo" data-go="cover" title="Cover" aria-label="Designed By, back to the cover">Designed By</button><a href="https://www.instagram.com/konisiiik/" target="_blank" rel="noopener" title="Instagram">@konisiiik</a></div><span class="sp"></span><small id="st" role="status">Connecting</small><button id="rf" type="button" hidden title="Refresh Google Calendar" aria-label="Refresh Google Calendar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75M13.4 1.6v3.2h-3.2"/></svg><span>Refresh</span></button><button id="bkb" type="button">Backup</button><button id="find">Search</button><button id="today">Today</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
-<div class="r scroll" id="tabs"></div><div class="r" id="sub"></div>
+<div class="r"><div id="sig"><button id="logo" data-go="cover" title="Cover" aria-label="Designed By, back to the cover">Designed By</button><a href="https://www.instagram.com/konisiiik/" target="_blank" rel="noopener" title="Instagram">@konisiiik</a></div><small id="st" class="on" role="status"><i></i><span>Connecting</span></small><span class="sp"></span><button id="find">Search</button><button id="today">Today</button><button id="bkb" type="button">Backup</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
+<div class="r scroll" id="tabs"></div><div class="r" id="rw"><div class="r" id="sub"></div><button id="rf" type="button" hidden title="Refresh Google Calendar" aria-label="Refresh Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 17.1A9 9 0 1 1 12 3c2.5 0 4.9 1 6.7 2.7L21 8M21 3v5h-5"/><path class="dn" d="M4 12.6 9.5 18 20 6.5"/></svg><span>Refresh</span></button></div>
 </header>
+<small id="sb" aria-hidden="true" hidden></small>
 <div id="gb" hidden><small id="gs" role="status"></small><button id="gr">Refresh</button></div>
 <main id="app"></main>
 <nav class="pg" aria-label="Turn pages"><button id="prev"></button><button id="next"></button></nav>
 <dialog id="tour" aria-labelledby="tt" aria-describedby="tp"><div id="th"></div><div id="tc"><div class="tq"><i class="art" id="ta"></i><h2 id="tt"></h2></div><p id="tp" aria-live="polite"></p><div id="td" hidden><div class="r1"><i class="q"></i><u>Work</u><span class="pn"><i class="k"></i>Checkbox<button type="button" id="ts" role="switch" aria-checked="true" aria-label="Checkbox"></button></span></div><div id="te" class="on"><i></i>Client Review</div></div><div class="tb"><button type="button" id="tx">Skip</button><small id="tn"></small><button type="button" id="tk">Back</button><button type="button" id="tg">Next</button></div></div></dialog>
-<dialog id="dlg"><form method="dialog"><input id="q" placeholder="Search the whole planner" aria-label="Search the whole planner" autocomplete="off"><button>Close</button></form><div id="hits"></div><p style="padding:6px 16px"><button id="gc" type="button" style="min-height:40px;color:var(--soft)">Google Calendar Settings</button></p></dialog>
+<dialog id="dlg"><form method="dialog"><input id="q" placeholder="Search the whole planner" aria-label="Search the whole planner" autocomplete="off"><button>Close</button></form><div id="hits"></div></dialog>
 <dialog id="ed" aria-labelledby="edt"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 id="edt"></h2><button style="min-height:48px">Close</button></form><div class="ge" id="edl"></div></dialog>
 <dialog id="bkd" aria-label="Backup"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 style="font-size:17px">Backup</h2><button style="min-height:48px">Close</button></form>
 <div class="bkp"><p>What you write stays in this browser, on this computer. Clearing the browser’s data erases it, so save a backup now and then.</p><button type="button" class="bt" id="bks">Save Backup</button><small id="bkl"></small></div>
 <div class="bkp"><p>Moving to another computer or browser? Open the planner there and restore your backup.</p><button type="button" class="bt" id="bkr">Restore From Backup</button><div id="bkq" hidden><p id="bkw"></p><div class="r"><button type="button" class="bt" id="bky">Replace Everything</button><button type="button" class="bt" id="bkx">Cancel</button></div></div></div>
 <p id="bkm" role="status"></p></dialog>
-<dialog id="gd" aria-label="Google Calendar Settings"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 style="font-size:17px">Google Calendar</h2><button style="min-height:48px">Close</button></form><div id="gcs"></div><div style="padding:16px;display:grid;gap:4px"><label for="gh">Hide Events Named</label><input id="gh" data-k="cal/hide" class="ln" style="padding:0 4px;font-size:16px" autocomplete="off"><small>Separate names with commas. Hidden events stay in Google Calendar.</small></div></dialog>
 <style>/* download version only: Chinese labels font, Backup window, and the page without a calendar */
 [lang=zh-Hant]{font-family:"Space Grotesk","P27 TC","PingFang TC","Microsoft JhengHei",sans-serif}
-#rf,#gb,#gd,#wdn,#gc{display:none!important}[hidden]{display:none!important}
+#rf,#gb,#wdn{display:none!important}[hidden]{display:none!important}
 .bkp{padding:16px;display:grid;gap:12px;justify-items:start}.bkp+.bkp{border-top:1px solid var(--line)}.bkp .bt{border:1.5px solid var(--ink)}.bkp .bt:hover{background:color-mix(in srgb,#8aa6bd 30%,transparent)}
 #bkq{display:grid;gap:12px}#bkm{padding:0 16px 16px;font-size:14px}#bkm:empty{display:none}
 .web .pop{white-space:pre-line}
 @media(min-width:641px){.page:has(>#wdn) .note.dotbg{--v:34}}
-#bkb{order:3}
 </style>
 <script>
 /* download version: words are kept in localStorage, photos in IndexedDB, and Backup moves both in one file */
@@ -505,7 +521,7 @@ const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.s
 try{P=JSON.parse(ls('p27')||'{}')||{}}catch{}
 for(const d in P)S[d]={...P[d]};
 const DEF={},get=k=>{const[d,f]=k.split('/');return S[d]?.[f]??DEF[k]};
-const say=t=>{if($('#st').textContent!==t)$('#st').textContent=t};
+const say=t=>{const e=$('#st'),bad=/full|can’t save/.test(t);if(e.textContent!==t)e.lastChild.textContent=t;e.className=bad?'bad':t==='Saved'?'':/^Saved/.test(t)?'':'on';$('#sb').textContent=t;$('#sb').hidden=!bad};
 function put(k,v){const[d,f]=k.split('/');(S[d]??={})[f]=v;P=P27.read()||P;(P[d]??={})[f]=v;say(P27.saved(P27.write(P)));clearTimeout(tm);tm=setTimeout(flush,700)}
 async function flush(){if(!ready||busy||dead)return;busy=true;let again=0;
  try{for(const d of Object.keys(P)){const x={...P[d]};if(!Object.keys(x).length){delete P[d];continue}
@@ -531,6 +547,9 @@ function wheel(){const pt=(i,r)=>{const a=(i*45-90)*Math.PI/180;return[190+Math.
 function sliders(){$('#whs').innerHTML=WH.map((t,i)=>`<label>${t}<input type="range" min="0" max="10" step="1" value="0" data-k="review/w${wh}${i}"><span id="o${i}"></span></label>`).join('')}
 
 const B=(id,t,on)=>`<button data-go="${id}" ${on?'aria-current="page"':''}>${t}</button>`;
+function lineUp(){const t=$$('#tabs button'),n=t.length,L=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().left},a=t[n-2],b=t[n-1];if(n<4)return;a.style.marginLeft=b.style.marginLeft='';if(innerWidth<=640)return;
+ for(const[e,q]of[[a,'#find'],[b,'#today']]){const d=L($(q))-L(e);if(d<-4){a.style.marginLeft=b.style.marginLeft='';return}e.style.marginLeft=parseFloat(getComputedStyle(e).marginLeft)+d+'px'}}
+addEventListener('resize',lineUp);document.fonts?.ready.then(lineUp);document.fonts?.addEventListener?.('loadingdone',lineUp);
 function show(r,keep){if(!NM[r])r='cover';cur=r;ls('p27-at',r);
  let m,x;const app=$('#app');
  if(x=r.match(/^m(\d\d)-(\w+)$/)){m=x[1]-1;ms=x[2];app.innerHTML=V[ms==='goals'?'mgoals':ms](m)}
@@ -544,7 +563,7 @@ function show(r,keep){if(!NM[r])r='cover';cur=r;ls('p27-at',r);
  const mto=i=>g===2?'w'+p2(WK(i).findLast(w=>wn(i,w)<=Math.max(cw,1))):`m${p2(i+1)}-${g===1?ms:'open'}`;
  $('#tabs').innerHTML=B('goals','2027',g===0)+PL.map((_,i)=>`<button class="m" data-go="${mto(i)}" aria-label="${MN[i]}" ${i===cm?'aria-current="true"':''}>${art(i)}${i+1}</button>`).join('')+B('recap','Review',g===3)+B('memo1','Notes',g===4);
  $('#sub').innerHTML=g===0?Y.map(a=>B(a,NM[a],a===r)).join(''):g===3?Z.map(a=>B(a,NM[a],a===r)).join(''):g===4?[1,2,3].map(i=>B('memo'+i,'Notes '+i,r==='memo'+i)).join(''):cm>=0?[['open','Opening'],['plan','Calendar'],['goals','Goals']].map(a=>B(`m${p2(cm+1)}-${a[0]}`,a[1],g===1&&a[0]===ms)).join('')+WK(cm).map(w=>B('w'+p2(w),'W'+wn(cm,w),g===2&&w===+r.slice(1))).join(''):'';
- $('#sub').classList.toggle('off',g<0);
+ $('#sub').classList.toggle('off',g<0);lineUp();
  const i=R.findIndex(a=>a[0]===r),pv=R[i-1],nx=R[i+1];
  for(const[b,a,f]of[['#prev',pv,'← '],['#next',nx,'']]){$(b).style.visibility=a?'':'hidden';if(a){const ar=`<svg class="ar" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5"/><path d="${f?'M20 14H8M12.5 9.5 8 14l4.5 4.5':'M8 14h12M15.5 9.5 20 14l-4.5 4.5'}"/></svg>`,tx=document.createElement('span');tx.textContent=a[1];$(b).replaceChildren(tx);$(b).insertAdjacentHTML(f?'afterbegin':'beforeend',ar);$(b).dataset.go=a[0]}}
  fill();if(r==='year'&&in27)$('#ys').scrollLeft=Math.max(0,tm0*94-80);
@@ -560,7 +579,7 @@ addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;con
  else if('week'in D||b.id==='today')go('w'+p2(wkOf(new Date())));
  else if(D.wh){wh=D.wh;sliders();fill()}
  else if(b.id==='cp'){const m=+cur.slice(1,3),a='m'+p2(m-1),c='m'+p2(m);for(let i=0;i<5;i++)if(!get(`${c}/h${i}`)&&get(`${a}/h${i}`))put(`${c}/h${i}`,get(`${a}/h${i}`));fill()}
- else if(b.id==='gr'){gOff=false;loadG(true)}else if(b.id==='gc'){$('#dlg').close();calList();$('#gd').showModal()}
+ else if(b.id==='gr'){gOff=false;loadG(true)}else if(b.id==='gc'){calList();$('#gd').showModal();if(!cals.length&&got.cals)gcGo()}else if(b.id==='gcb')gcGo()
  else if(b.id==='find'){$('#dlg').showModal();$('#q').focus();hits()}});
 addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches?.('.ev')){e.preventDefault();e.target.blur();return}if(/INPUT|TEXTAREA/.test(e.target.tagName)||$('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft'&&$('#prev').style.visibility!=='hidden')$('#prev').click();if(e.key==='ArrowRight'&&$('#next').style.visibility!=='hidden')$('#next').click()});
 /* google calendar: read-only, with the viewer's own connector; events are never saved in the planner */
@@ -585,7 +604,7 @@ async function loadG(fresh){return;const r=range(),run=++gRun;$('#rf').hidden=!r
   GE.set(key,res.flatMap(x=>x.value||[]));if(!bad.length)mark(sk);if(run!==gRun)return!bad.length;
   note(bad.length?'Some calendars didn’t load':'');paintG();return!bad.length
  }catch(e){const c=e?.code,deny=['not_granted','approval_required','blocked_by_policy','self_only','capability_disabled','needs_reauth','server_not_connected','server_not_found'].includes(c);
-  if(deny){GE.clear();cals=[];gOff=true;paintG();calList()}if(run!==gRun)return;
+  if(deny){GE.clear();cals=[];gOff=true;gcE=c;paintG();calList()}if(run!==gRun)return;
   note(/^(needs_reauth|server_not)/.test(c)?'':deny?'Google Calendar access is off. Press Refresh to allow it':'Couldn’t load Google Calendar')}}
 const tick=c=>{let o=get('cal/tick');try{o=JSON.parse(o)}catch{o=null}return Array.isArray(o)?o.includes(c.id):/^work$/i.test(c.name.trim())},evk=(m,id,c)=>tick(c)?`x${p2(m+1)}/${String(id).replace(/\W/g,'_')}`:'';
 function evt(e){const r=document.createElement('div'),c=document.createElement('input'),n=document.createElement('a'),s=document.createElement('span');r.className='e';c.type='checkbox';c.className='ck';c.style.setProperty('--c',e.k);c.dataset.k=e.id;c.checked=!!e.id&&!!get(e.id);c.setAttribute('aria-label','Done: '+e.name);
@@ -690,7 +709,8 @@ function paintG(){if($('#web'))return paintW();legend();const box=$$('[data-ge]'
  for(const b of box){const l=(by[b.dataset.ge]||[]).sort((x,y)=>x.at-y.at),phone=innerWidth<=640,room=month?(phone?2:$('.mp').style.getPropertyValue('--r')>5?4:5):b.previousElementSibling?4:5,max=l.length>room?room-1:l.length,sg=JSON.stringify([max,l]);if(b.dataset.sg===sg)continue;b.dataset.sg=sg;b.textContent='';
   for(const e of l.slice(0,max)){const n=evt(e);b.append(n)}
   if(l.length>max){const m=document.createElement('button');m.textContent=`${l.length-max} More`;m.onclick=()=>dayList(b.dataset.ge,l);b.append(m)}}}
-function calList(){const o=$('#gcs');o.textContent='';if(!cals.length){const p=document.createElement('p');p.textContent='Your calendars appear here once Google Calendar is connected.';o.append(p);return}
+let gcE='';const gcT=()=>{},gcGo=()=>{};
+function calList(){gcT();const o=$('#gcs');o.textContent='';if(!cals.length)return;const p=document.createElement('p');p.textContent='Calendars To Show';o.append(p);
  cals.forEach((c,i)=>{const l=document.createElement('label'),x=document.createElement('input');x.type='checkbox';x.className='ck';x.style.setProperty('--c',CC[i%CC.length]);x.checked=shown(c);
   x.onchange=()=>{const off=cals.filter(k=>k===c?!x.checked:!shown(k)).map(k=>k.id);put('cal/off',JSON.stringify(off));loadG()};l.append(x,c.name);o.append(l)})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&range())loadG()});
@@ -754,7 +774,7 @@ const TS=[['cover','',6,'Welcome','This is your planner for 2027. Take a short l
 ['w01','.spread',4,'Week By Week','Write about each day, choose your three things for the week, and use the dotted page for anything else.'],
 ['m01-open','.webp',8,'Recap','Every day you give a title grows here as a cell. The more you write that day, the bigger it gets. Click it to open that week.'],
 ['favorites','.spread',9,'Look Back','At the end of the year, open Review for your highlights, your favorites and the Wheel Of Life, which compares the start of the year with the end.'],
-['cover','#bkb,#find,#today,#info',11,'You’re Ready','Everything you type is saved automatically, but only in this browser. Press Backup now and then to keep a copy. Search looks through every page, Today opens this week, and the i shows this tour again.']];
+['cover','#find,#today,#bkb,#info',11,'You’re Ready','Everything you type is saved automatically, but only in this browser. Press Backup now and then to keep a copy. Search looks through every page, Today opens this week, and the i shows this tour again.']];
 let tI=0,tFrom='',tIv=0;
 function tour1(){if(!get('cal/tour')&&!navigator.webdriver&&!$('dialog[open]'))tourGo()}
 function tourGo(){tFrom=cur;$('#tour').showModal();tStep(0);clearInterval(tIv);tIv=setInterval(tPlace,200)}
