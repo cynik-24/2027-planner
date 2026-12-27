@@ -6,11 +6,11 @@
 
 A 2027 planner that opens in your browser. It is one file: no account, no installation, and it works offline.
 
-### [Download the planner](../../releases/latest/download/2027-planner.html)
+### [Download the planner](../../raw/main/2027-planner.zip)
 
-1. Download `2027-planner.html` with the link above.
-2. Put it somewhere you won't lose it, such as Documents.
-3. Double-click it and start writing. Everything saves by itself. A short tour shows you around the first time; press the **i** at the top right to see it again.
+1. Download the zip with the link above and unzip it (on Windows, right-click it and choose Extract All).
+2. Put the folder somewhere you won't lose it, such as Documents.
+3. Double-click `2027-planner.html` and start writing. Everything saves by itself. A short tour shows you around the first time; press the **i** at the top right to see it again.
 
 Use a computer. Chrome is recommended, and it is the browser the planner was tested in. Phones and tablets often open downloaded files in a preview that can't save.
 
@@ -40,11 +40,11 @@ Free for personal use. Please don't sell it or repost it; share the link to this
 
 一本用瀏覽器打開就能寫的 2027 手帳。只有一個檔案，不用註冊、不用安裝，沒有網路也能用。
 
-### [下載手帳](../../releases/latest/download/2027-planner.html)
+### [下載手帳](../../raw/main/2027-planner.zip)
 
-1. 用上面的連結下載 `2027-planner.html`。
-2. 放到不會弄丟的地方，例如「文件」資料夾。
-3. 點兩下打開就能開始寫，內容會自動儲存。第一次打開會有簡短的導覽，之後按右上角的 **i** 可以再看一次。
+1. 用上面的連結下載壓縮檔，並先解壓縮（Windows 請按右鍵選「解壓縮全部」）。
+2. 把資料夾放到不會弄丟的地方，例如「文件」。
+3. 點兩下 `2027-planner.html`，打開就能開始寫，內容會自動儲存。第一次打開會有簡短的導覽，之後按右上角的 **i** 可以再看一次。
 
 請用電腦開啟。建議使用 Chrome，手帳是在 Chrome 測試的。手機和平板常會用預覽模式打開下載的檔案，寫了也存不起來。
 
