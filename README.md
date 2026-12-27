@@ -16,17 +16,21 @@ On an iPhone, iPad or Mac, Safari can erase what you wrote if you don't open the
 
 1. Download the zip with the link above and unzip it (on Windows, right-click it and choose Extract All).
 2. Put the folder somewhere you won't lose it, such as Documents.
-3. Double-click `2027-planner.html` and start writing. Everything saves by itself. A short tour shows you around the first time; press the **i** at the top right to see it again.
+3. Double-click `2027-planner.html` and start writing. Everything saves by itself. A short tour, in English or Chinese, shows you around the first time; press the **i** at the top right to see any part of it again.
 
 Use a computer for the download. Chrome is recommended, and it is the browser the planner was tested in. Phones and tablets often open downloaded files in a preview that can't save, so use the online version there.
 
 ### What's inside
 
-Year overview, 3 & 5 year blueprint with moodboards for your photos, yearly goals with a mandala chart, bucket list, monthly calendars with goals and a habit tracker, 53 weekly pages, year review and notes. Pages are in English. Holidays (Taiwan), solar terms and lunar dates are in Chinese.
+Year overview, 3 & 5 year blueprint with moodboards for your photos, yearly goals with a mandala chart, bucket list, monthly calendars with goals and a habit tracker, 53 weekly pages, events you can tick off and repeat, sorted into calendars you name yourself, year review and notes. Pages are in English. Holidays (Taiwan), solar terms and lunar dates are in Chinese.
 
 | Month | Calendar | Goals |
 | --- | --- | --- |
 | ![Month opening page](images/month.png) | ![Month calendar](images/calendar.png) | ![Goals and mandala chart](images/goals.png) |
+
+### Bringing in Google Calendar
+
+On a computer, export your calendars from Google Calendar's settings (Import & Export). In the planner, press the **i**, choose **Import Google Calendar** and pick the .zip you got. Your 2027 events become events you can tick off. It is a copy and does not sync; import again when something changes, and your ticks stay.
 
 ### Where your writing is kept
 
