@@ -42,7 +42,7 @@ The file you have does not update by itself. When there is a new version here:
 
 In Chrome on the same computer your pages are usually there already.
 
-Found a problem? Use **Report A Problem** at the foot of any page. It copies your message and opens an Instagram chat with the designer.
+Found a problem, or have an idea? Use **Feedback** at the foot of any page. It copies your message and opens an Instagram chat with the designer.
 
 ### License
 
@@ -86,7 +86,7 @@ Free for personal use. Please don't sell it or repost it; share the link to this
 
 在同一台電腦用 Chrome 的話，內容通常會直接出現。
 
-遇到問題可以按每頁最下面的 **Report A Problem**，它會複製你寫的內容，並打開和設計者的 Instagram 對話。
+遇到問題或有想法，可以按每頁最下面的 **Feedback**，它會複製你寫的內容，並打開和設計者的 Instagram 對話。
 
 ### 授權
 
