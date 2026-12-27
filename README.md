@@ -6,6 +6,8 @@
 
 A 2027 planner that opens in your browser. It is one file: no account, no installation, and it works offline.
 
+Designed by [@konisiiik](https://www.instagram.com/konisiiik/).
+
 ### [Download the planner](../../raw/main/2027-planner.zip)
 
 1. Download the zip with the link above and unzip it (on Windows, right-click it and choose Extract All).
@@ -39,6 +41,8 @@ Free for personal use. Please don't sell it or repost it; share the link to this
 ## 繁體中文
 
 一本用瀏覽器打開就能寫的 2027 手帳。只有一個檔案，不用註冊、不用安裝，沒有網路也能用。
+
+設計：[@konisiiik](https://www.instagram.com/konisiiik/)
 
 ### [下載手帳](../../raw/main/2027-planner.zip)
 

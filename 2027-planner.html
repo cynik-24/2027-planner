@@ -351,9 +351,15 @@ header button[aria-current]:not(.m){font-weight:inherit;-webkit-text-stroke:.35p
 #ts{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:34px;height:18px;margin-left:8px;border:1px solid var(--ink);border-radius:9px;transition:background .2s}#ts::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--ink);transition:left .2s}#ts[aria-checked=true]{background:var(--k)}#ts[aria-checked=true]::after{left:18px}#ts:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #te{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}#te i{width:8px;height:8px;margin:0 4px;background:var(--k)}#te.on i{width:16px;height:16px;margin:0;background:none;border:1.5px solid var(--k)}
 header>.r:first-child{height:47px;box-sizing:border-box;padding-bottom:6px;border-bottom:1px solid var(--ink);margin-bottom:4px}
+#tabs button[data-go=goals]{font:400 18px var(--wide);color:var(--ink);-webkit-text-stroke:0}
+#sig{flex:none;display:flex;align-items:center;gap:.45em;font:400 14px/1.35 var(--wide);white-space:nowrap}
+#logo{font:inherit;padding:4px 0;min-width:0;min-height:0}
+#sig a{color:var(--ink);text-decoration:none;padding:4px 0}
+#sig a:hover,#sig a:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(max-width:640px){#sig{display:block;font-size:11px}#logo,#sig a{display:block;padding:1px 0;text-align:left}}
 </style>
 <header>
-<div class="r"><button id="logo" data-go="cover">2027</button><span class="sp"></span><small id="st" role="status">Connecting</small><button id="rf" type="button" hidden title="Refresh Google Calendar" aria-label="Refresh Google Calendar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75M13.4 1.6v3.2h-3.2"/></svg><span>Refresh</span></button><button id="bkb" type="button">Backup</button><button id="find">Search</button><button id="today">Today</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
+<div class="r"><div id="sig"><button id="logo" data-go="cover" title="Cover" aria-label="Designed By, back to the cover">Designed By</button><a href="https://www.instagram.com/konisiiik/" target="_blank" rel="noopener" title="Instagram">@konisiiik</a></div><span class="sp"></span><small id="st" role="status">Connecting</small><button id="rf" type="button" hidden title="Refresh Google Calendar" aria-label="Refresh Google Calendar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75M13.4 1.6v3.2h-3.2"/></svg><span>Refresh</span></button><button id="bkb" type="button">Backup</button><button id="find">Search</button><button id="today">Today</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
 <div class="r scroll" id="tabs"></div><div class="r" id="sub"></div>
 </header>
 <div id="gb" hidden><small id="gs" role="status"></small><button id="gr">Refresh</button></div>
@@ -536,7 +542,7 @@ function show(r,keep){if(!NM[r])r='cover';cur=r;ls('p27-at',r);
  const t=new Date(),in27=t.getFullYear()===2027,tm0=in27?t.getMonth():t.getFullYear()>2027?11:0;
  const cm=g===1?m:g===2?wkM(+r.slice(1)):-1,WK=i=>[...Array(53).keys()].filter(w=>wkM(w)===i),wn=(i,w)=>i?WK(i).indexOf(w)+1:w,cw=g===2?wn(cm,+r.slice(1)):0;
  const mto=i=>g===2?'w'+p2(WK(i).findLast(w=>wn(i,w)<=Math.max(cw,1))):`m${p2(i+1)}-${g===1?ms:'open'}`;
- $('#tabs').innerHTML=B('goals','Year Plan',g===0)+PL.map((_,i)=>`<button class="m" data-go="${mto(i)}" aria-label="${MN[i]}" ${i===cm?'aria-current="true"':''}>${art(i)}${i+1}</button>`).join('')+B('recap','Review',g===3)+B('memo1','Notes',g===4);
+ $('#tabs').innerHTML=B('goals','2027',g===0)+PL.map((_,i)=>`<button class="m" data-go="${mto(i)}" aria-label="${MN[i]}" ${i===cm?'aria-current="true"':''}>${art(i)}${i+1}</button>`).join('')+B('recap','Review',g===3)+B('memo1','Notes',g===4);
  $('#sub').innerHTML=g===0?Y.map(a=>B(a,NM[a],a===r)).join(''):g===3?Z.map(a=>B(a,NM[a],a===r)).join(''):g===4?[1,2,3].map(i=>B('memo'+i,'Notes '+i,r==='memo'+i)).join(''):cm>=0?[['open','Opening'],['plan','Calendar'],['goals','Goals']].map(a=>B(`m${p2(cm+1)}-${a[0]}`,a[1],g===1&&a[0]===ms)).join('')+WK(cm).map(w=>B('w'+p2(w),'W'+wn(cm,w),g===2&&w===+r.slice(1))).join(''):'';
  $('#sub').classList.toggle('off',g<0);
  const i=R.findIndex(a=>a[0]===r),pv=R[i-1],nx=R[i+1];
@@ -738,7 +744,7 @@ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',
 addEventListener('resize',paintG);
 /* guided tour: page, what to light up, creature, title, text */
 const TS=[['cover','',6,'Welcome','This is your planner for 2027. Take a short look around to see where things are and how they work. It takes about a minute.'],
-['cover','#tabs',0,'Find Your Way','This row stays the same on every page. Year Plan holds the big picture, 1 to 12 are the months, Review is for looking back, and Notes is free space.'],
+['cover','#tabs',0,'Find Your Way','This row stays the same on every page. 2027 holds the plans for the whole year, 1 to 12 are the months, Review is for looking back, and Notes is free space.'],
 ['goals','.gy .top2',3,'Start With One Word','Planning the year begins here. Choose the one word you want 2027 to be about. It moves into the center of the Mandala Chart by itself.'],
 ['goals','.gm',5,'Fill In The Mandala','Write eight themes around your word. Each theme then gets its own block, with room for eight things you could do. That makes 64 ideas.'],
 ['goals','.gy .gl',6,'Choose Your Ten Goals','When the chart is full, look through the 64 ideas and pick the ten that matter most. Write those down as your goals for the year.'],
