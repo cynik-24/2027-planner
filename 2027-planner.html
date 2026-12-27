@@ -357,29 +357,26 @@ header>.r:first-child{height:47px;box-sizing:border-box;padding-bottom:6px;borde
 #sig a{color:var(--ink);text-decoration:none;padding:4px 0}
 #sig a:hover,#sig a:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 @media(max-width:640px){#sig{display:block;font-size:11px}#logo,#sig a{display:block;padding:1px 0;text-align:left}}
-#st,#find,#today,#info,#rf{order:0}
-#st{display:flex;align-items:center;gap:7px;min-width:0;margin-left:14px;padding:0;text-align:left;font-size:11.5px;color:var(--soft);white-space:nowrap}
-#st i{flex:none;width:7px;height:7px;box-sizing:border-box;border-radius:50%;background:#7f9a7a}
-#st.on i{background:none;border:1.5px solid var(--soft)}#st.lo i{background:#c9a15a}#st.bad i{background:#b4553d}#st.bad{color:var(--ink)}
+#find,#today,#info,#rf{order:0}
 #rw{gap:12px}#rw #sub{flex:1;min-width:0}#rw #rf{flex:none;padding-right:0}#rf[hidden]{display:none}
-#sb{display:none}
+#sb{display:block;max-width:calc(297mm + 32px);margin:auto;padding:4px 16px 6px;text-align:right;font-size:12px;color:#a2452f}#sb[hidden]{display:none}
 #gdt{font-size:17px;margin:0}
 #gct{display:flex;align-items:center;gap:16px;padding:16px;border-bottom:1px solid var(--hair)}#gct>div{flex:1;display:grid;gap:4px;justify-items:start}#gct b{font-weight:500}#gct a{color:var(--ink);font-size:13px;text-underline-offset:3px;padding:4px 0}#gct a[hidden]{display:none}
 #gcb{min-height:40px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:14px;flex:none}#gcb[hidden]{display:none}#gcb:disabled{opacity:.5}
 #gcs p{padding:14px 16px 6px;font-size:13px}
-@media(max-width:640px){#st{margin-left:8px}#st span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#sb:not([hidden]){display:block;padding:6px 16px 0;font-size:12px;color:#a2452f}
-header>.r:first-child{gap:0}header>.r:first-child button{padding:0 6px;font-size:14px}#rw #rf{margin:0;min-width:34px;justify-content:flex-end}}
+@media(max-width:640px){header>.r:first-child{gap:0}header>.r:first-child button{padding:0 6px;font-size:14px}#rw #rf{margin:0;min-width:34px;justify-content:flex-end}}
 #rw #rf{min-width:40px;justify-content:flex-end}#rf span{position:absolute;width:1px;height:1px;min-width:0;overflow:hidden;clip-path:inset(50%)}#rf svg{width:17px;height:17px}
 #rf .dn,#rf.ok path:not(.dn){display:none}#rf.ok .dn{display:inline}
 #rw #rf svg{width:20px;height:20px;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 50%}
 #tabs button:not(.m){color:var(--ink)}
+/* a small dot on the arrow when something is not in the shared storage yet */
+#rf{position:relative}#rf[data-s=lo]::after,#rf[data-s=bad]::after{content:"";position:absolute;right:-3px;top:7px;width:6px;height:6px;border-radius:50%;background:#c9a15a}#rf[data-s=bad]::after{background:#b4553d}
 </style>
 <header>
-<div class="r"><div id="sig"><button id="logo" data-go="cover" title="Cover" aria-label="Designed By, back to the cover">Designed By</button><a href="https://www.instagram.com/konisiiik/" target="_blank" rel="noopener" title="Instagram">@konisiiik</a></div><small id="st" class="on" role="status"><i></i><span>Connecting</span></small><span class="sp"></span><button id="find">Search</button><button id="today">Today</button><button id="bkb" type="button">Backup</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
-<div class="r scroll" id="tabs"></div><div class="r" id="rw"><div class="r" id="sub"></div><button id="rf" type="button" hidden title="Refresh Google Calendar" aria-label="Refresh Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 17.1A9 9 0 1 1 12 3c2.5 0 4.9 1 6.7 2.7L21 8M21 3v5h-5"/><path class="dn" d="M4 12.6 9.5 18 20 6.5"/></svg><span>Refresh</span></button></div>
+<div class="r"><div id="sig"><button id="logo" data-go="cover" title="Cover" aria-label="Designed By, back to the cover">Designed By</button><a href="https://www.instagram.com/konisiiik/" target="_blank" rel="noopener" title="Instagram">@konisiiik</a></div><span class="sp"></span><button id="find">Search</button><button id="today">Today</button><button id="bkb" type="button">Backup</button><button id="info" type="button" title="How This Planner Works" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
+<div class="r scroll" id="tabs"></div><div class="r" id="rw"><div class="r" id="sub"></div><button id="rf" type="button" title="Save" aria-label="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 17.1A9 9 0 1 1 12 3c2.5 0 4.9 1 6.7 2.7L21 8M21 3v5h-5"/><path class="dn" d="M4 12.6 9.5 18 20 6.5"/></svg><span>Refresh</span></button></div>
 </header>
-<small id="sb" aria-hidden="true" hidden></small>
+<small id="sb" role="status" hidden></small>
 <div id="gb" hidden><small id="gs" role="status"></small><button id="gr">Refresh</button></div>
 <main id="app"></main>
 <nav class="pg" aria-label="Turn pages"><button id="prev"></button><button id="next"></button></nav>
@@ -392,7 +389,7 @@ header>.r:first-child{gap:0}header>.r:first-child button{padding:0 6px;font-size
 <p id="bkm" role="status"></p></dialog>
 <style>/* download version only: Chinese labels font, Backup window, and the page without a calendar */
 [lang=zh-Hant]{font-family:"Space Grotesk","P27 TC","PingFang TC","Microsoft JhengHei",sans-serif}
-#rf,#gb,#wdn{display:none!important}[hidden]{display:none!important}
+#gb,#wdn{display:none!important}[hidden]{display:none!important}
 .bkp{padding:16px;display:grid;gap:12px;justify-items:start}.bkp+.bkp{border-top:1px solid var(--line)}.bkp .bt{border:1.5px solid var(--ink)}.bkp .bt:hover{background:color-mix(in srgb,#8aa6bd 30%,transparent)}
 #bkq{display:grid;gap:12px}#bkm{padding:0 16px 16px;font-size:14px}#bkm:empty{display:none}
 .web .pop{white-space:pre-line}
@@ -403,7 +400,9 @@ header>.r:first-child{gap:0}header>.r:first-child button{padding:0 6px;font-size
 const P27=(()=>{
 const KEY='p27',$=s=>document.querySelector(s),ok=(()=>{try{localStorage.setItem('p27-t','1');localStorage.removeItem('p27-t');return true}catch{return false}})();
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
-const write=p=>{try{localStorage.setItem(KEY,JSON.stringify(p));return true}catch{return false}};
+let failed=false;const write=p=>{try{localStorage.setItem(KEY,JSON.stringify(p));failed=false;return true}catch{failed=true;return false}};
+// what is stored now (another tab may have written), or what this tab still holds when its last save failed
+const now=p=>failed?p:read()||p;
 const saved=good=>good?'Saved on this device':ok?'Browser storage is full, not saved':'This browser can’t save here';
 let dbp;const open=()=>dbp??=new Promise((r,j)=>{const q=indexedDB.open('p27',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
 const store=async(mode,f)=>{const d=await open();return new Promise((r,j)=>{const t=d.transaction('photos',mode),q=f(t.objectStore('photos'));t.oncomplete=()=>r(q?.result);t.onerror=t.onabort=()=>j(Object.assign(new Error('photos'),{code:t.error?.name==='QuotaExceededError'?'quota_or_state':'store'}))})};
@@ -440,7 +439,7 @@ function ui(){const d=$('#bkd'),msg=t=>{$('#bkm').textContent=t||''},last=()=>{l
  pick.onchange=async()=>{const f=pick.files[0];if(!f)return;next=check(await f.text().catch(()=>''));if(!next){msg('That isn’t a 2027 Planner backup');return}$('#bkw').textContent=`This replaces everything in this planner with the backup${next.when?' from '+next.when:''}. It can’t be undone.`;ask(true)};
  $('#bkx').onclick=()=>{next=null;ask(false)};
  $('#bky').onclick=async()=>{try{await restore(next);location.reload()}catch{ask(false);msg('Couldn’t restore, nothing was changed')}}}
-return{ok,read,write,saved,photos,photo,ui}})();
+return{ok,read,write,now,saved,photos,photo,ui}})();
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],p2=n=>String(n).padStart(2,'0'),rg=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['January','February','March','April','May','June','July','August','September','October','November','December'],SM=MN.map(x=>x.slice(0,3));
@@ -521,8 +520,9 @@ const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.s
 try{P=JSON.parse(ls('p27')||'{}')||{}}catch{}
 for(const d in P)S[d]={...P[d]};
 const DEF={},get=k=>{const[d,f]=k.split('/');return S[d]?.[f]??DEF[k]};
-const say=t=>{const e=$('#st'),bad=/full|can’t save/.test(t);if(e.textContent!==t)e.lastChild.textContent=t;e.className=bad?'bad':t==='Saved'?'':/^Saved/.test(t)?'':'on';$('#sb').textContent=t;$('#sb').hidden=!bad};
-function put(k,v){const[d,f]=k.split('/');(S[d]??={})[f]=v;P=P27.read()||P;(P[d]??={})[f]=v;say(P27.saved(P27.write(P)));clearTimeout(tm);tm=setTimeout(flush,700)}
+const say=t=>{const b=$('#rf'),bad=/full|can’t save/.test(t);b.dataset.s=bad?'bad':'';b.title=t;$('#sb').textContent=bad?t:'';$('#sb').hidden=!bad};
+function put(k,v){const[d,f]=k.split('/');(S[d]??={})[f]=v;P=P27.now(P);(P[d]??={})[f]=v;say(P27.saved(P27.write(P)));clearTimeout(tm);tm=setTimeout(flush,700)}
+async function save(){P=P27.now(P);const ok=P27.write(P);say(P27.saved(ok));return ok}
 async function flush(){if(!ready||busy||dead)return;busy=true;let again=0;
  try{for(const d of Object.keys(P)){const x={...P[d]};if(!Object.keys(x).length){delete P[d];continue}
   const r=db.doc('planner/'+d);await(known.has(d)?r.update(x):r.set(x));known.add(d);
@@ -530,6 +530,7 @@ async function flush(){if(!ready||busy||dead)return;busy=true;let again=0;
   if(Object.keys(P).length)again=300;else say('Saved')
  }catch(e){const c=e?.code;if(c==='quota_exceeded'){say('Storage full, saved on this device')}else if(c==='revoked'||c==='invalid_argument'||c==='not_granted'){dead=true;say('Can’t sync, saved on this device')}else{say('Connection lost, will retry');again=6000}}
  busy=false;if(again){clearTimeout(tm);tm=setTimeout(flush,again)}}
+
 /* paint values into the page without touching the field being typed in */
 function fill(){const a=document.hasFocus()?document.activeElement:null;
  for(const e of $$('[data-k]')){const v=get(e.dataset.k);if(e.type==='checkbox')e.checked=!!v;else if(e!==a){const x=v==null?(e.type==='range'?'0':''):String(v);if(e.value!==x)e.value=x}}
@@ -547,8 +548,10 @@ function wheel(){const pt=(i,r)=>{const a=(i*45-90)*Math.PI/180;return[190+Math.
 function sliders(){$('#whs').innerHTML=WH.map((t,i)=>`<label>${t}<input type="range" min="0" max="10" step="1" value="0" data-k="review/w${wh}${i}"><span id="o${i}"></span></label>`).join('')}
 
 const B=(id,t,on)=>`<button data-go="${id}" ${on?'aria-current="page"':''}>${t}</button>`;
-function lineUp(){const t=$$('#tabs button'),n=t.length,L=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().left},a=t[n-2],b=t[n-1];if(n<4)return;a.style.marginLeft=b.style.marginLeft='';if(innerWidth<=640)return;
- for(const[e,q]of[[a,'#find'],[b,'#today']]){const d=L($(q))-L(e);if(d<-4){a.style.marginLeft=b.style.marginLeft='';return}e.style.marginLeft=parseFloat(getComputedStyle(e).marginLeft)+d+'px'}}
+function lineUp(){const t=$$('#tabs button'),n=t.length,box=e=>e.getBoundingClientRect(),L=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().left},a=t[n-2],b=t[n-1];for(const e of t)e.style.marginLeft='';if(n<4||innerWidth<=640)return;
+ // the months share the room between 2027 and Review in equal gaps
+ const ms=t.slice(1,n-2),x=box(t[0]).right,g=(box(a).left+L($('#find'))-L(a)-x-ms.reduce((w,e)=>w+box(e).width,0))/(ms.length+1),fg=parseFloat(getComputedStyle($('#tabs')).columnGap)||0;if(g<fg)return;
+ for(const e of[...ms,a])e.style.marginLeft=g-fg+'px';b.style.marginLeft=parseFloat(getComputedStyle(b).marginLeft)+L($('#today'))-L(b)+'px'}
 addEventListener('resize',lineUp);document.fonts?.ready.then(lineUp);document.fonts?.addEventListener?.('loadingdone',lineUp);
 function show(r,keep){if(!NM[r])r='cover';cur=r;ls('p27-at',r);
  let m,x;const app=$('#app');
@@ -593,8 +596,9 @@ async function events(c,a,b,fresh){const out=[];let pageToken;
   for(const e of p.events||[])if(e.status!=='cancelled')out.push({...e,cal:c.id});if(!(pageToken=p.nextPageToken))break}
  return out}
 let rfT,got={};try{got=JSON.parse(localStorage.getItem('p27gc'))||{}}catch{}const day0=()=>new Date().toLocaleDateString('en-CA'),due=k=>got[k]!==day0(),mark=k=>{got[k]=day0();try{localStorage.setItem('p27gc',JSON.stringify(got))}catch{}};setInterval(()=>{if(!document.hidden)loadG()},6e5);const rfs=(t,c)=>{const b=$('#rf');b.className=c||'';b.lastChild.textContent=t};
-$('#rf').onclick=async()=>{const b=$('#rf');if(b.className==='on')return;clearTimeout(rfT);rfs('Refreshing','on');got={};const t=Date.now(),ok=await loadG(true);await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t))));rfs(ok?'Updated':'Try Again',ok?'ok':'');rfT=setTimeout(()=>rfs('Refresh'),2000)};
-async function loadG(fresh){return;const r=range(),run=++gRun;$('#rf').hidden=!r||gOff;if(!r){note();return}if(gOff){$('#gb').hidden=false;return}
+$('#rf').onclick=async()=>{const b=$('#rf');if(b.className==='on')return;clearTimeout(rfT);rfs('Saving','on');const t=Date.now(),had=got.cals,cal=false;got={};if(!cal&&had)got.cals=had;
+ const[a,c]=await Promise.all([save(),cal?loadG(true):true]);await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t))));const ok=a&&c;rfs(ok?'Saved':'Try Again',ok?'ok':'');rfT=setTimeout(()=>rfs('Save'),2000)};
+async function loadG(fresh){return;const r=range(),run=++gRun;if(!r){note();return}if(gOff){$('#gb').hidden=false;return}
  const key=cur,sk=cur+'|'+(get('cal/off')||''),old=due(sk);if(fresh)note();
  try{if(run!==gRun)return;
   if(!mcp){note('Google Calendar isn’t available here');return}
@@ -774,7 +778,7 @@ const TS=[['cover','',6,'Welcome','This is your planner for 2027. Take a short l
 ['w01','.spread',4,'Week By Week','Write about each day, choose your three things for the week, and use the dotted page for anything else.'],
 ['m01-open','.webp',8,'Recap','Every day you give a title grows here as a cell. The more you write that day, the bigger it gets. Click it to open that week.'],
 ['favorites','.spread',9,'Look Back','At the end of the year, open Review for your highlights, your favorites and the Wheel Of Life, which compares the start of the year with the end.'],
-['cover','#find,#today,#bkb,#info',11,'You’re Ready','Everything you type is saved automatically, but only in this browser. Press Backup now and then to keep a copy. Search looks through every page, Today opens this week, and the i shows this tour again.']];
+['cover','#find,#today,#bkb,#info',11,'You’re Ready','Everything you type is saved automatically, but only in this browser. Press Backup now and then to keep a copy. Search looks through every page, Today opens this week, the round arrow saves right away, and the i shows this tour again.']];
 let tI=0,tFrom='',tIv=0;
 function tour1(){if(!get('cal/tour')&&!navigator.webdriver&&!$('dialog[open]'))tourGo()}
 function tourGo(){tFrom=cur;$('#tour').showModal();tStep(0);clearInterval(tIv);tIv=setInterval(tPlace,200)}
