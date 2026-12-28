@@ -16,7 +16,7 @@ On an iPhone, iPad or Mac, Safari can erase what you wrote if you don't open the
 
 1. Download the zip with the link above and unzip it (on Windows, right-click it and choose Extract All).
 2. Put the folder somewhere you won't lose it, such as Documents.
-3. Double-click `2027-planner.html` and start writing. Everything saves by itself. A short tour, in English or Chinese, shows you around the first time; press the **i** at the top right to see any part of it again.
+3. Double-click `2027-planner.html` and start writing. Everything saves by itself. A short tour, in English or Chinese, shows you around the first time; press the **i** to see any part of it again.
 
 Use a computer for the download. Chrome is recommended, and it is the browser the planner was tested in. Phones and tablets often open downloaded files in a preview that can't save, so use the online version there.
 
@@ -36,7 +36,7 @@ On a computer, export your calendars from Google Calendar's settings (Import & E
 
 Only in your browser, on your device. The planner never sends what you write anywhere, and nobody else can see it, including the person who made it.
 
-That also means nobody can recover it for you. Clearing your browser's data erases it, and a private window forgets it when closed. **Press Backup at the top of the planner now and then.** You get one file with all your words and photos. Restore it from the same place, also on another device or browser. That is also how you move between your phone, your computer and the downloaded copy; they don't sync by themselves.
+That also means nobody can recover it for you. Clearing your browser's data erases it, and a private window forgets it when closed. **Open the menu (three lines) and press Backup now and then.** You get one file with all your words and photos. Restore it from the same place, also on another device or browser. That is also how you move between your phone, your computer and the downloaded copy; they don't sync by themselves.
 
 Save a backup before you move or rename the planner file. Some browsers treat that as a new, empty planner.
 
@@ -50,7 +50,7 @@ The online version updates by itself and keeps your pages. A downloaded file doe
 
 In Chrome on the same computer your pages are usually there already.
 
-Found a problem, or have an idea? Use **Feedback** at the foot of any page. It opens a short form that goes to the designer. Nothing you wrote in the planner is sent with it.
+Found a problem, or have an idea? Use the envelope in the menu to send **Feedback**. It opens a short form that goes to the designer. Nothing you wrote in the planner is sent with it.
 
 ### License
 
