@@ -684,7 +684,7 @@ const DEF={},get=k=>{const[d,f]=k.split('/');return S[d]?.[f]??DEF[k]};
 const say=t=>{const b=$('#rf'),bad=/full|can’t save/.test(t);b.dataset.s=bad?'bad':'';$('#sb').textContent=bad?t:'';$('#sb').hidden=!bad};
 const unA=[],unB=[];let unCur=null,unT=0,unTick=false,unOff=false,unIme=false;
 addEventListener('compositionstart',()=>unIme=true,true);addEventListener('compositionend',()=>unIme=false,true);
-function unRec(k,v){if(unOff||/^cal\/|^bucket\/.*d$/.test(k))return;const[d,f]=k.split('/'),old=S[d]?.[f]??(typeof v==='boolean'?false:typeof v==='number'?0:''),now=Date.now();if(old===v)return;let ph=null;
+function unRec(k,v){if(unOff||/^cal\/|^bucket\/.*[de]$/.test(k))return;const[d,f]=k.split('/'),old=S[d]?.[f]??(typeof v==='boolean'?false:typeof v==='number'?0:''),now=Date.now();if(old===v)return;let ph=null;
  if(d==='board'){const pos=k.endsWith('p'),base=pos?k.slice(0,-1):k;if(pos?v===''&&!(unTick&&unCur?.c.has(base)):v!=='')return;if(pos)ph={base,id:get(base)}}
  const c=unCur?.c.get(k),txt=window.event?.type==='input'&&window.event.target.type!=='checkbox',go=c&&txt&&unCur.txt&&(unIme||now-unT<900&&!(typeof v==='string'&&/[\s，。！？,.!?]$/.test(v)&&Math.abs(v.length-String(c.old).length)>15));unT=now;
  if(c&&(go||unTick)){c.v=v;return}
@@ -1089,7 +1089,7 @@ function where(d,f){if(d==='ev'){const[y,m,q]=evp(f).d.split('-').map(Number);re
  if(d==='memo'){const r='memo'+(f[0]==='p'?f[1]:Math.ceil(f.slice(1)/2));return[r,NM[r]]}
  const r=d==='bucket'?'bucket':d==='review'?(/^r\d/.test(f)?'recap':/^(f\d|mom)/.test(f)?'favorites':'wheel'):/^bp/.test(f)?'blueprint':/^(name|word)$/.test(f)?'cover':'goals';return[r,NM[r]]}
 function hits(){const q=$('#q').value.trim().toLowerCase(),o=$('#hits');o.textContent='';const add=t=>{const p=document.createElement('p');p.textContent=t;o.append(p)};if(!q)return add('Type a word to search every page.');let n=0;
- for(const d in S)if(d!=='cal'&&d!=='board')for(const f in S[d]){const v=d==='ev'?evp(f)?.n:S[d][f];if(typeof v!=='string'||d==='bucket'&&/d$/.test(f))continue;const i=v.toLowerCase().indexOf(q);if(i<0||n>=60)continue;n++;const[r,l]=where(d,f),b=document.createElement('button'),s=document.createElement('small');s.textContent=l;b.append(v.slice(Math.max(0,i-16),i+50),document.createElement('br'),s);b.onclick=()=>{$('#dlg').close();go(r)};o.append(b)}
+ for(const d in S)if(d!=='cal'&&d!=='board')for(const f in S[d]){const v=d==='ev'?evp(f)?.n:S[d][f];if(typeof v!=='string'||d==='bucket'&&/[de]$/.test(f))continue;const i=v.toLowerCase().indexOf(q);if(i<0||n>=60)continue;n++;const[r,l]=where(d,f),b=document.createElement('button'),s=document.createElement('small');s.textContent=l;b.append(v.slice(Math.max(0,i-16),i+50),document.createElement('br'),s);b.onclick=()=>{$('#dlg').close();go(r)};o.append(b)}
  if(!n)add('No matches for “'+$('#q').value.trim()+'”.')}
 $('#q').addEventListener('input',hits);
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
@@ -1295,11 +1295,13 @@ const bdWhen=k=>{const f=get(k+'d');return f&&evp(f)?.d||''};
 let bdK='',bdBusy=false;const bdDay=s=>{const[,m,d]=s.split('-').map(Number);return SM[m-1]+' '+d};
 function bdPaint(){for(const e of $$('#app .bk .item')){const i=e.querySelector('input[data-k]:not([type=checkbox])'),k=i.dataset.k,on=!!i.value.trim(),day=bdWhen(k);let b=e.querySelector('.bp');if(!on){b?.remove();e.classList.remove('dt');if(get(k+'d')&&i!==document.activeElement)put(k+'d','');continue}
  if(!b){b=document.createElement('button');b.type='button';b.className='bp';b.dataset.bp=k;e.append(b)}
- const t=day?bdDay(day):'+';if(b.textContent!==t)b.textContent=t;e.classList.toggle('dt',!!day);b.setAttribute('aria-label',(day?'On your calendar, '+t+': ':'Add to calendar: ')+i.value.trim());b.title=day?'On Your Calendar':'Add To Calendar'}}
+ const t=day?bdDay(day):'+';if(b.textContent!==t)b.textContent=t;e.classList.toggle('dt',!!day);b.setAttribute('aria-label',(day?'Go to '+t+': ':'Add to calendar: ')+i.value.trim());b.title=day?'Go To '+t:'Add To Calendar'}}
 const bdSay=(t,bad)=>{$('#bdm').textContent=t;$('#bdm').classList.toggle('bad',!!bad)};
-const bdHas=s=>{bdSay(s?'Added on '+bdDay(s)+'. Click its name there to move or remove it.':'');$('#bdg').hidden=!s;$('#bda').textContent=s?'Add Again':'Add To Calendar'};
-function bdOpen(k){bdK=k;const s=bdWhen(k),n=nowS(),l=calList0(),o=$('#bdc');$('#bdt').textContent=String(get(k)||'').trim();$('#bdd').value=s||(/^2027/.test(n)?n:'2027-01-01');o.replaceChildren(...l.map(c=>new Option(c.n.trim()||'Untitled',c.i)));if(l.some(c=>c.i===evCat))o.value=evCat;bdHas(s);$('#bd').showModal();$('#bdd').focus()}
-function bdAdd(){const s=$('#bdd').value,n=String(get(bdK)||'').trim(),f=evNew();if(!n)return;if(!/^2027-\d\d-\d\d$/.test(s)||!isDay(s))return bdSay('Pick a day in 2027',true);evCat=+$('#bdc').value;put(...evW(f,{n,d:s,c:evCat}));put(bdK+'d',f);bdPaint();bdHas(s)}
+// an item that has its day opens that day; once added, the window only says so
+const bdDone=on=>{$('#bdg').hidden=!on;$('#bda').hidden=$('#bdd').parentNode.hidden=$('#bdw').hidden=on};
+function bdOpen(k){const s=bdWhen(k),n=nowS(),l=calList0(),o=$('#bdc');if(s)return goDay(s);bdK=k;$('#bdt').textContent=String(get(k)||'').trim();$('#bdd').value=/^2027/.test(n)?n:'2027-01-01';o.replaceChildren(...l.map(c=>new Option(c.n.trim()||'Untitled',c.i)));if(l.some(c=>c.i===evCat))o.value=evCat;bdDone(false);bdSay('');$('#bd').showModal();$('#bdd').focus()}
+function bdAdd(){const s=$('#bdd').value,n=String(get(bdK)||'').trim(),f=evNew();if(!n)return;if(!/^2027-\d\d-\d\d$/.test(s)||!isDay(s))return bdSay('Pick a day in 2027',true);evCat=+$('#bdc').value;put(...evW(f,{n,d:s,c:evCat}));put(bdK+'d',f);bdPaint();bdSay('Added on '+bdDay(s)+'. Click its name there to move or remove it.');bdDone(true);$('#bdg').focus()}
+addEventListener('focusout',e=>{if(e.target.closest?.('#app .bk'))setTimeout(bdPaint)});
 $('#bda').onclick=bdAdd;$('#bdg').onclick=()=>{const s=bdWhen(bdK);$('#bd').close();if(s)goDay(s)};
 addEventListener('click',e=>{const b=e.target.closest?.('[data-day],[data-bp]');if(!b)return;e.preventDefault();if(b.dataset.day)goDay(b.dataset.day);else bdOpen(b.dataset.bp)});
 show(location.hash.slice(1)||ls('p27-at')||'cover');say(P27.saved(P27.ok));P27.ui();tour1();
