@@ -78,11 +78,13 @@ On a computer every page is an A5 spread, two pages side by side, that fits your
 
 ### What's inside
 
-Year overview, 3 & 5 year blueprint with moodboards for your photos, yearly goals with a mandala chart, bucket list, monthly calendars with goals and a habit tracker, 53 weekly pages, events you can tick off and repeat, sorted into calendars you name yourself, year review and notes. Pages are in English. Holidays (Taiwan), solar terms and lunar dates are in Chinese.
+Year overview, 3 & 5 year blueprint with moodboards for your photos, yearly goals with a mandala chart, bucket list, monthly calendars with goals and a habit tracker, 53 weekly pages, events you can tick off and repeat, sorted into calendars you name yourself, year review and notes. Pages are in English or Traditional Chinese: open the menu and press the globe to switch. Holidays (Taiwan), solar terms and lunar dates are in Chinese.
 
 ### Bringing in Google Calendar
 
-On a computer, export your calendars from Google Calendar's settings (Import & Export). In the planner, press the **i**, choose **Import Google Calendar** and pick the .zip you got. Your 2027 events become events you can tick off. It is a copy and does not sync; import again when something changes, and your ticks stay.
+**Connect it (online version, being tested).** Press the **i** and choose **Connect Google Calendar**. Your events appear beside your own, straight from Google to your browser, with no server in between. The planner only reads them; the + on your Bucket List can add one if you allow it. For now only Google accounts on the tester list can connect.
+
+**Or import a copy (anyone, both versions).** On a computer, export your calendars from Google Calendar's settings (Import & Export). In the planner, press the **i**, choose **Import Google Calendar** and pick the .zip you got. Your 2027 events become events you can tick off. It is a copy and does not sync; import again when something changes, and your ticks stay.
 
 ### Where your writing is kept
 

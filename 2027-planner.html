@@ -395,7 +395,7 @@ nav.pg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}#prev{
 #ut [data-tip]::before{content:attr(data-tip);position:absolute;top:calc(100% + 3px);right:0;padding:5px 9px;background:var(--ink);color:var(--paper);font-size:12px;line-height:1.3;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s}
 @media(hover:hover){#ut [data-tip]:hover::before{opacity:1;visibility:visible}}#ut [data-tip]:focus-visible::before{opacity:1;visibility:visible}
 header{padding-top:0}header>.r:first-child{height:29px;padding-bottom:3px}nav.pg{grid-template-columns:1fr 1fr}
-#ut>:not(#mn):not(#info){transform:translateX(calc(var(--n)*var(--st,30px)));opacity:0;visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .2s,visibility 0s .28s,color .15s}#ut>#bkb{--n:.6}#ut>#rp{--n:1.2}#ut>#rf{--n:1.8}#ut>#find{--n:2.4}#ut.on>*{transform:none!important;opacity:1!important;visibility:visible!important;transition-delay:0s!important}#ut>#mn,#ut>#info{z-index:1}
+#ut>:not(#mn):not(#info){transform:translateX(calc(var(--n)*var(--st,30px)));opacity:0;visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .2s,visibility 0s .28s,color .15s}#ut>#bkb{--n:.6}#ut>#rp{--n:1.2}#ut>#rf{--n:1.8}#ut>#find{--n:2.4}#ut>#lng{--n:3}#ut.on>*{transform:none!important;opacity:1!important;visibility:visible!important;transition-delay:0s!important}#ut>#mn,#ut>#info{z-index:1}
 
 /* closed, the lines carry the round arrow's warning dot */
 #ut:not(.on):has(#rf[data-s=lo],#rf[data-s=bad]) #mn::after{content:"";position:absolute;right:1px;top:2px;width:5px;height:5px;border-radius:50%;background:#c9a15a}#ut:not(.on):has(#rf[data-s=bad]) #mn::after{background:#b4553d}
@@ -413,8 +413,8 @@ html{--st:34px}
 .side #ut{right:var(--ul)}
 #ut>#info{transform:none}
 @media(min-width:641px){.side #ut{width:calc(6*var(--st) - 2px);justify-content:space-between}
-#ut>:is(#find,#rf,#rp,#bkb){position:absolute;left:0;bottom:calc(var(--k)*34px);background:var(--desk)}#ut>#bkb{--k:1}#ut>#rp{--k:2}#ut>#rf{--k:3}#ut>#find{--k:4}#ut:not(.on)>:is(#find,#rf,#rp,#bkb){transform:translateY(calc(var(--k)*20px))!important}
-.side #ut>:is(#find,#rf,#rp,#bkb)::before{right:auto;left:calc(100% + 2px);bottom:auto;top:50%;transform:translateY(-50%);white-space:pre}.side #ut>#mn::before{right:auto;left:0}
+#ut>:is(#find,#rf,#rp,#bkb,#lng){position:absolute;left:0;bottom:calc(var(--k)*34px);background:var(--desk)}#ut>#bkb{--k:1}#ut>#rp{--k:2}#ut>#rf{--k:3}#ut>#find{--k:4}#ut>#lng{--k:5}#ut:not(.on)>:is(#find,#rf,#rp,#bkb,#lng){transform:translateY(calc(var(--k)*20px))!important}
+.side #ut>:is(#find,#rf,#rp,#bkb,#lng)::before{right:auto;left:calc(100% + 2px);bottom:auto;top:50%;transform:translateY(-50%);white-space:pre}.side #ut>#mn::before{right:auto;left:0}
 .side #gb,.side #sb{transition:padding .2s}.side body:has(#ut.on) :is(#gb,#sb){padding-left:32px}}
 /* the tour's closing page */
 #ty{--m:19px;position:absolute;left:var(--m);top:var(--m);width:calc(100% - 2*var(--m));height:calc(100% - 2*var(--m));box-sizing:border-box;overflow:hidden;background:var(--paper);border:1.5px solid var(--ink);outline:0}#ty[hidden]{display:none}
@@ -482,8 +482,13 @@ html.side{overscroll-behavior-x:none}.side body{touch-action:pan-y}
 #bdb :is(#bdd,#bdc){box-sizing:border-box;width:100%;height:42px;padding:0 10px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;font-size:16px;color-scheme:light}
 #bdm{min-height:18px;font-size:13px;color:var(--soft)}#bdm.bad{color:var(--red)}#bdf{display:flex;justify-content:flex-end;gap:8px}#bdf button{height:42px;padding:0 16px;border:1px solid var(--ink)}#bdf #bda{background:var(--ink);color:var(--paper)}#bda:disabled{opacity:.4;cursor:default}#bd [hidden]{display:none}
 .bk .item:not(.dt) .bp{font-size:0}.bk .item:not(.dt) .bp::after{content:"";position:absolute;inset:0;margin:auto 0 auto auto;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) 50%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 50%/1px 100% no-repeat}
+/* the language switch in Settings, and Chinese type */
+#gdl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+#gdl .seg .bt{min-height:40px}
+html:lang(zh-Hant) :is(h1,h2,h3) small{letter-spacing:0}
+html:lang(zh-Hant) :is(h2,.q,.cover h1 small){font-weight:500}
 </style>
-<div id="ut"><button id="find" data-tip="Search Every Page" class="ic" aria-label="Search"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M18.7 18.7 26 26"/></svg></button><button id="rf" data-tip="Save" type="button" aria-label="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 17.1A9 9 0 1 1 12 3c2.5 0 4.9 1 6.7 2.7L21 8M21 3v5h-5"/><path class="dn" d="M4 12.6 9.5 18 20 6.5"/></svg><span>Refresh</span></button><a id="rp" data-tip="Send Feedback" href="https://ginger-fuchsia-11b.notion.site/4430eccf9dd481d8b632e281f94d721b?pvs=105" target="_blank" rel="noopener" class="ic" aria-label="Feedback"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1.75" y="5" width="24.5" height="18" rx="2"/><path d="M2.6 6.2 14 15.4 25.4 6.2"/></svg></a><button id="bkb" data-tip="Backup And&#10;Restore" class="ic" type="button" aria-label="Backup"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2.5v15M7.5 11.5 14 18l6.5-6.5M2.5 19.5v6h23v-6"/></svg></button><button id="mn" class="ic" type="button" data-tip="Menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 6h24M2 14h24M2 22h24"/></svg></button><button id="info" data-tip="How This Works" type="button" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
+<div id="ut"><button id="lng" class="ic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M4.2 6.8h15.6M4.2 17.2h15.6M12 2.5v19M12 2.5c-6 5.5-6 13.5 0 19M12 2.5c6 5.5 6 13.5 0 19"/></svg></button><button id="find" data-tip="Search Every Page" class="ic" aria-label="Search"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M18.7 18.7 26 26"/></svg></button><button id="rf" data-tip="Save" type="button" aria-label="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 17.1A9 9 0 1 1 12 3c2.5 0 4.9 1 6.7 2.7L21 8M21 3v5h-5"/><path class="dn" d="M4 12.6 9.5 18 20 6.5"/></svg><span>Refresh</span></button><a id="rp" data-tip="Send Feedback" href="https://ginger-fuchsia-11b.notion.site/4430eccf9dd481d8b632e281f94d721b?pvs=105" target="_blank" rel="noopener" class="ic" aria-label="Feedback"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1.75" y="5" width="24.5" height="18" rx="2"/><path d="M2.6 6.2 14 15.4 25.4 6.2"/></svg></a><button id="bkb" data-tip="Backup And&#10;Restore" class="ic" type="button" aria-label="Backup"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2.5v15M7.5 11.5 14 18l6.5-6.5M2.5 19.5v6h23v-6"/></svg></button><button id="mn" class="ic" type="button" data-tip="Menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 6h24M2 14h24M2 22h24"/></svg></button><button id="info" data-tip="How This Works" type="button" aria-label="How This Planner Works"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25"/><path d="M14 12.4v7.4M14 8.3v1.6"/></svg></button></div>
 <header>
 <div class="r"><div id="sig"><button id="logo" data-go="cover" title="Cover" aria-label="Designed By, back to the cover">Designed By</button><a href="https://www.instagram.com/konisiiik/" target="_blank" rel="noopener" title="Instagram">@konisiiik</a></div><span class="sp"></span></div>
 <div class="r" id="r1"><div class="r scroll" id="tabs"></div><button id="today" type="button">Today</button></div><div class="r" id="rw"><div class="r" id="sub"></div></div>
@@ -492,7 +497,7 @@ html.side{overscroll-behavior-x:none}.side body{touch-action:pan-y}
 <div id="gb" hidden><small id="gs" role="status"></small><button id="gr">Refresh</button></div>
 <main id="app"></main>
 <nav class="pg" aria-label="Turn pages"><button id="prev"></button><button id="next"></button></nav>
-<dialog id="tour" aria-labelledby="tt" aria-describedby="tp"><div id="ty" tabindex="-1" hidden><div class="tyi"><canvas id="tyc" aria-hidden="true"></canvas><div class="tyw"><h2>A Beautiful Year</h2><p id="ty1"></p><p id="ty2"></p><button type="button" id="tyb">Begin 2027</button></div></div></div><div id="th"></div><div id="tc"><div class="tq"><i class="art" id="ta"></i><h2 id="tt"></h2><button type="button" id="tx" title="Close" aria-label="Close The Tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="tm"></div><p id="tp" aria-live="polite"></p><div id="tv" hidden aria-hidden="true"><div class="v1"><i></i><b>Yoga</b><small>Life</small><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></div><div class="v2"><span>Date<u>01/12</u></span><span>Repeat<u>Every Week</u></span><span>Calendar<u><i></i>Life</u></span></div></div><div id="td" hidden><div class="r1"><i class="q"></i><u>Work</u><span class="pn"><i class="k"></i>Checkbox<button type="button" id="ts" role="switch" aria-checked="true" aria-label="Checkbox"></button></span></div><div id="te" class="on"><i></i>Client Review</div></div><div class="tb"><small id="tn"></small><button type="button" id="tl"></button><button type="button" id="tk">Back</button><button type="button" id="tg">Next</button></div></div></dialog>
+<dialog id="tour" aria-labelledby="tt" aria-describedby="tp"><div id="ty" tabindex="-1" hidden><div class="tyi"><canvas id="tyc" aria-hidden="true"></canvas><div class="tyw"><h2>A Beautiful Year</h2><p id="ty1"></p><p id="ty2"></p><button type="button" id="tyb">Begin 2027</button></div></div></div><div id="th"></div><div id="tc"><div class="tq"><i class="art" id="ta"></i><h2 id="tt"></h2><button type="button" id="tx" title="Close" aria-label="Close The Tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="tm"></div><p id="tp" aria-live="polite"></p><div id="tv" hidden aria-hidden="true"><div class="v1"><i></i><b>Yoga</b><small>Life</small><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></div><div class="v2"><span>Date<u>01/12</u></span><span>Repeat<u>Every Week</u></span><span>Calendar<u><i></i>Life</u></span></div></div><div id="td" hidden><div class="r1"><i class="q"></i><u>Work</u><span class="pn"><i class="k"></i>Checkbox<button type="button" id="ts" role="switch" aria-checked="true" aria-label="Checkbox"></button></span></div><div id="te" class="on"><i></i>Client Review</div></div><div class="tb"><small id="tn"></small><button type="button" id="tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M4.2 6.8h15.6M4.2 17.2h15.6M12 2.5v19M12 2.5c-6 5.5-6 13.5 0 19M12 2.5c6 5.5 6 13.5 0 19"/></svg><span></span></button><button type="button" id="tk">Back</button><button type="button" id="tg">Next</button></div></div></dialog>
 <dialog id="dlg"><form method="dialog"><input id="q" placeholder="Search the whole planner" aria-label="Search the whole planner" autocomplete="off"><button>Close</button></form><div id="hits"></div></dialog>
 <dialog id="ed" aria-labelledby="edt"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 id="edt"></h2><button style="min-height:48px">Close</button></form><div class="ge" id="edl"></div><form id="ea" hidden novalidate><div id="eam" role="status"></div><input id="eai" placeholder="Add an event" aria-label="Event name" maxlength="120" autocomplete="off" enterkeyhint="done"><div class="ef"><label>Date<input type="date" id="ead"></label><label>Repeat<select id="ear"></select></label><label id="eaw">Last Day<input type="date" id="eau"></label><span class="br"></span><label id="eac">Calendar<span><i></i><select id="eal"></select><input id="ean" maxlength="24" placeholder="Name it, then press Enter" aria-label="New calendar name" autocomplete="off" enterkeyhint="done" hidden></span></label><div class="sw1"><span>Checkbox</span><button type="button" id="eas" role="switch"></button></div></div><div id="eab"></div></form></dialog>
 <dialog id="bd" aria-labelledby="bdh"><form method="dialog" style="justify-content:space-between;align-items:center;padding-left:16px"><h2 id="bdh">Add To Calendar</h2><button style="min-height:48px">Close</button></form><div id="bdb"><div id="bdt"></div><label>Day<input id="bdd" type="date" min="2027-01-01" max="2027-12-31"></label><label id="bdw">Calendar<select id="bdc"></select></label><div id="bdm" role="status"></div><div id="bdf"><button id="bdg" type="button">Go To Day</button><button id="bda" type="button">Add To Calendar</button></div></div></dialog>
@@ -503,7 +508,7 @@ html.side{overscroll-behavior-x:none}.side body{touch-action:pan-y}
 <div class="bkp"><p>Bring your 2027 events over from Google Calendar and tick them off here.</p><ol><li>On a computer, open Google Calendar, then Settings, then Import &amp; Export.</li><li>Press Export. You get one .zip file.</li><li>Choose that file here.</li></ol><button type="button" class="bt" id="imf">Choose File</button><div id="ims" hidden><div id="iml" role="group" aria-label="Calendars to import"></div><div class="r"><button type="button" class="bt" id="imy">Import</button><button type="button" class="bt" id="imx">Cancel</button></div></div><p id="imm" role="status"></p></div>
 <div class="bkp"><small>The file is read in this browser and sent nowhere. It is a copy, so when Google Calendar changes, export and import again: events are updated, not doubled, and your ticks stay.</small></div></dialog>
 <style>/* download version only: Chinese labels font, Backup window, and small changes */
-[lang=zh-Hant]{font-family:"Space Grotesk","P27 TC","PingFang TC","Microsoft JhengHei",sans-serif}
+[lang=zh-Hant]:not(html){font-family:"Space Grotesk","P27 TC","PingFang TC","Microsoft JhengHei",sans-serif}
 #gb{display:none!important}[hidden]{display:none!important}
 .bkp{padding:16px;display:grid;gap:12px;justify-items:start}.bkp+.bkp{border-top:1px solid var(--line)}.bkp .bt{border:1.5px solid var(--ink)}.bkp .bt:hover{background:color-mix(in srgb,#8aa6bd 30%,transparent)}
 #bkq{display:grid;gap:12px}#bkm{padding:0 16px 16px;font-size:14px}#bkm:empty{display:none}
@@ -511,7 +516,7 @@ html.side{overscroll-behavior-x:none}.side body{touch-action:pan-y}
 /* Feedback stays quiet until pointed at */
 #rp:not(:hover,:focus-visible){color:#a5a29a}
 /* the tour's language button, and its Chinese words */
-.tb #tl{border:0;padding:0 6px;margin-right:auto;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}.tb #tl:hover{color:var(--ink)}.tb small{margin-right:4px}
+.tb #tl{border:0;padding:0 6px;margin-right:auto;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}.tb #tl:hover{color:var(--ink)}#tl{display:inline-flex;align-items:center;gap:5px}#tl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4}@media(max-width:400px){#tl span{display:none}.tb #tl{min-width:36px;justify-content:center;padding:0}#tl svg{width:18px;height:18px}}#ut #lng svg{stroke-width:1.35}.tb small{margin-right:4px}
 /* the embedded Noto Sans TC holds only the holiday names, so it is left out here: mixed in, a few characters looked bolder */
 #tour:lang(zh) :is(h2,p,button),#tl:lang(zh){font-family:"Space Grotesk","PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif!important}#tour:lang(zh) :is(h2,#tyb){font-weight:500}#tour:lang(zh) #tp,#tour:lang(zh) .tyw p{line-height:1.7}
 /* the tour's small picture of the event window: the first card shows adding, the second changing */
@@ -554,6 +559,7 @@ body:has(#tour[open][data-s="Add An Event"]) [data-ad="2027-01-12"] span{opacity
 .ad{container-type:size}@container (height<18px){.ad span{display:none}}
 @media(pointer:coarse){#ea #eai,#edl .er #eni,.ef input,.ef select,#lgp input{font-size:16px}}
 @media(max-width:640px){.dy,.dy:has(.ge:not(:empty)){display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}.dy .h{grid-row:1/4}.dy>textarea,.dy .ge+textarea,.dy .ge:not(:empty)~textarea{grid-column:2;grid-row:1;padding:5px 10px 0;min-height:28px;height:28px}.dy .ge{grid-column:2;grid-row:2;padding-top:0;padding-bottom:0}.dy:has(textarea:placeholder-shown) .ge:not(:empty){grid-row:1;padding-top:6px}.dy .ge:not(:empty)~textarea:placeholder-shown{grid-row:2}.dy .ad{grid-column:2;grid-row:3;padding-left:10px}.lg .cn{padding:9px 0 8px}#lgp{width:220px}#lgp .ck8 button{width:20px;height:20px}.ef label,.sw1{flex:1 1 40%}.sw1{height:44px}#eac i{top:16px}#eac select,#eac #ean{max-width:none;width:100%}.ef input,.ef select{height:44px}.ef input,.ef select{width:100%;min-width:0}}
+#edl .gr{padding:0}#edl .gr a{flex:1;min-width:0;display:block;margin:0;padding:0;line-height:1.55;min-height:0;height:auto;align-self:center}#edl .gr>.ck{margin-top:0}#edl .gr a span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#edl .gr small{flex:none;color:var(--soft)}
 </style>
 <script>
 /* download version: words are kept in localStorage, photos in IndexedDB, and Backup moves both in one file */
@@ -681,6 +687,104 @@ const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.s
 try{P=JSON.parse(ls('p27')||'{}')||{}}catch{}
 for(const d in P)S[d]={...P[d]};
 const DEF={},get=k=>{const[d,f]=k.split('/');return S[d]?.[f]??DEF[k]};
+const LM='January|February|March|April|May|June|July|August|September|October|November|December',lnM=x=>LM.split('|').findIndex(m=>m.startsWith(x.slice(0,3)))+1+'月';
+const LX=new Map(Object.entries({
+'Planner':'手帳','2027 Planner':'2027 手帳','Cover':'封面','Review':'回顧','Notes':'筆記','Today':'今天','Year Overview':'年度總覽','3 & 5 Year Blueprint':'3 & 5 年藍圖','Goals For The Year':'年度目標','Bucket List':'願望清單','Q & Recap':'提問與回顧','Goals & Habit':'目標與習慣','Calendar':'月曆','Calendars':'行事曆','New Year Week':'跨年週','Year Highlights':'年度亮點','Favorites':'最愛','Wheel And Reflection':'生命之輪與反思',
+'Search Every Page':'搜尋每一頁','Search':'搜尋','Search the whole planner':'搜尋整本手帳','Type a word to search every page.':'輸入一個詞，搜尋每一頁。','Save And Refresh':'儲存並更新','Saving':'儲存中','Saved':'已儲存','Try Again':'再試一次','Refresh':'更新','Send Feedback':'提供意見','Feedback':'意見回饋','Settings And Google Calendar':'設定和 Google 日曆','Settings':'設定','Menu':'選單','How This Works':'使用說明','How This Planner Works':'這本手帳怎麼用','Close':'關閉','Turn pages':'翻頁','Drag To Turn The Page':'拖曳翻頁','Designed By, back to the cover':'Designed By，回到封面',
+'Twelve creatures, one for each month. Pick one to open it.':'十二隻小生物，一個月一隻。選一隻打開它的月份。','Go To This Week':'前往這一週','This planner belongs to':'這本手帳屬於','Owner of this planner':'手帳的主人','A word or phrase for the year':'給這一年的一個詞或一句話','2027 so far':'2027 年已經過了多少',
+'When I’m':'當我','I’ll Be':'歲，我是','Life':'生活','Work':'工作','Home':'家','People':'人','Places':'地方','Feeling':'感受','Style':'風格','Travel':'旅行','Describe a day in that life, from the moment you wake up':'描述那種生活裡的一天，從醒來的那一刻開始','What you do, who with, and where':'你做什麼、和誰一起、在哪裡','I am… Write it as if it already happened':'我是… 寫得像已經實現了一樣','Replace':'更換','Remove':'移除','Undo Remove':'復原移除','Photo not found':'找不到照片','Photos can’t be added here':'這裡無法加入照片','The boards are full. Remove a photo first':'板子滿了，請先移除一張照片','That photo can’t be read. Try a JPG or PNG':'無法讀取這張照片，請改用 JPG 或 PNG','Photo storage is full':'照片空間已滿','Too many at once. Try again in a minute':'一次太多了，請過一分鐘再試','Couldn’t add that photo. Try again':'照片沒有加入，請再試一次',
+'My Word Of The Year':'我的年度關鍵詞','The word you want 2027 to be about':'你想要 2027 圍繞著哪個詞','Mandala Chart':'曼陀羅九宮格','Your word sits in the center. The 8 cells around it become the outer themes.':'你的詞在正中央，周圍的 8 格會成為外圈的主題。','Core goal':'核心目標',
+'Anything you want to experience this year, big or small':'今年想體驗的事，大小都可以','Places To Go':'想去的地方','Books To Read':'想讀的書','Things To Watch':'想看的作品','Things To Do':'想做的事','Things To Eat':'想吃的東西','Things To Learn':'想學的事',
+'Add To Calendar':'加到日曆','Day':'日期','Go To Day':'前往那天','Adding':'加入中','Looking for your calendars':'正在尋找你的行事曆','No calendars found':'找不到行事曆','Pick a day in 2027':'請選 2027 年的日期','Couldn’t add it. Look in Google Calendar before you try again':'沒有加入成功。再試之前，請先看看 Google 日曆',
+'Pick a side':'選一邊','Make your case':'說說你的理由','Your reasons':'你的理由','Write it down':'寫下來','Recap':'每月回顧','Name a day and it grows here':'替某一天取名字，它就會長在這裡','Nothing planned':'沒有安排','Nothing on the calendar this day':'這天的日曆上沒有行程',
+'Is it better to plan your life, or to let it surprise you?':'人生應該好好規劃，還是等它給你驚喜？','Plan It':'好好規劃','Let It Surprise Me':'等它給我驚喜','What does your ideal life look like?':'你理想的生活是什麼樣子？',
+'Is it better to love more, or to be loved more?':'愛得比較多，還是被愛得比較多，哪個比較好？','Love More':'愛得多','Be Loved More':'被愛得多','How have you seen and celebrated your birthday in the past, how do you now, and how will you in the future?':'過去、現在和未來，你怎麼看待和慶祝自己的生日？',
+'Do you really have to love yourself before you can love someone else?':'真的要先愛自己，才能愛別人嗎？','Yes, Myself First':'要，先愛自己','No, Not Really':'不一定','Who has shaped who you are today?':'是誰塑造了今天的你？',
+'What should we learn first: to follow the rules, or to question them?':'我們應該先學會遵守規則，還是先學會質疑規則？','Follow':'遵守','Question':'質疑','How do you hope the people closest to you will describe you at your farewell service?':'在你的告別式上，你希望最親近的人怎麼形容你？',
+'If you had the choice, would you choose your family again? What would you most want to change?':'如果可以選擇，你還會選擇現在的家庭嗎？你最想改變什麼？','Yes, I Would':'會','No, I Wouldn’t':'不會','Which people, moments and things fill you with energy in an instant, and which drain you completely?':'哪些人、時刻和事物能讓你瞬間充滿能量？哪些會把你完全耗盡？',
+'What takes you further in life: a degree, or work experience?':'學歷和工作經驗，哪個能讓你走得更遠？','A Degree':'學歷','Work Experience':'工作經驗','What was the most important thing you learned at university?':'你在大學學到最重要的一件事是什麼？',
+'Do you like winter or summer more?':'你比較喜歡冬天還是夏天？','Winter':'冬天','Summer':'夏天','What are your principles for making friends?':'你交朋友的原則是什麼？',
+'Which is kinder: a painful truth, or a gentle lie?':'痛苦的真相和溫柔的謊言，哪個比較善良？','A Painful Truth':'痛苦的真相','A Gentle Lie':'溫柔的謊言','What are you ready to let go of?':'你準備好放下什麼了？',
+'Which is the better teacher: success, or failure?':'成功和失敗，哪個是更好的老師？','Success':'成功','Failure':'失敗','How different are you now from who you were five years ago?':'現在的你和五年前的你，有什麼不同？',
+'If you had reached one of your goals but could never tell anyone or post about it, would you still want it?':'如果你達成了一個目標，卻永遠不能告訴任何人，也不能發文，你還會想要它嗎？','Still Want It':'還是想要','Not Any More':'不想要了','If you never had to work for money again, how would you spend the next year?':'如果再也不需要為錢工作，接下來的一年你會怎麼過？',
+'Where is money better spent: on things, or on experiences?':'錢花在物品上，還是花在體驗上比較值得？','Things':'物品','Experiences':'體驗','When did you last feel really proud of yourself?':'你上一次真心為自己感到驕傲，是什麼時候？',
+'Should a year be judged by what you achieved, or by how it felt?':'衡量一年，應該看你完成了什麼，還是看你的感受？','What I Achieved':'我完成了什麼','How It Felt':'我的感受','What would you most like to tell your past self?':'你最想對過去的自己說什麼？',
+'Habit Tracker':'習慣追蹤','Days':'天數','Copy Last Month’s Habits':'複製上個月的習慣','Jot anything down':'隨手寫','Month notes, left page':'每月筆記，左頁','Month notes, right page':'每月筆記，右頁',
+'Sun':'週日','Mon':'週一','Tue':'週二','Wed':'週三','Thu':'週四','Fri':'週五','Sat':'週六',
+'3 Things This Week':'本週三件事','Done This Week':'本週完成','Tick something off and it grows here':'打勾完成的事，會長在這裡','Name This Day':'替這天取名字','Notes for the week':'本週筆記','Checkbox':'勾選框','Checkbox settings':'勾選框設定',
+'Unforgettable Moments':'難忘的時刻','Favorite Month':'最愛的月份','Book':'書','Film':'電影','Series':'影集','Album':'專輯','Song':'歌','Podcast':'Podcast','Creator':'創作者','Café':'咖啡店','Restaurant':'餐廳','Food':'食物','Drink':'飲料','Scenery':'風景','Quote':'一句話','City':'城市','Color':'顏色','Scent':'氣味','Outfit':'穿搭','Habit':'習慣','New Skill':'新技能','Surprise':'驚喜','Purchase':'買過的東西','Gift':'禮物',
+'Wheel Of Life':'生命之輪','Start Of Year':'年初','End Of Year':'年底','Health':'健康','Friends & Family':'朋友與家人','Friends &':'朋友','Family':'與家人','Relationship':'感情','Environment':'環境','Finances':'財務','Growth':'成長','Recreation':'休閒','Dashed line: start of year. Solid color: end of year. Drag to score where you are now.':'虛線是年初，色塊是年底。拖曳滑桿，替現在的自己打分數。','Reflection':'反思','What I’m Proudest Of':'我最驕傲的事','What I Learned':'我學到的事',
+'Title':'標題','Name of this notes page':'這頁筆記的名稱','Click To Rename':'按一下改名',
+'Connect':'連接','Connecting':'連接中','Hide Events Named':'隱藏這些名稱的行程','Separate names with commas. Hidden events stay in Google Calendar.':'用逗號分開。隱藏的行程仍會留在 Google 日曆裡。','Calendars To Show':'要顯示的行事曆','Not connected. Your events show on the month and week pages once it is.':'還沒連接。連接後，行程會出現在每月和每週的頁面。','Access wasn’t allowed. Press Connect to try again.':'沒有取得使用權限。按「連接」再試一次。','Couldn’t connect. Press Connect to try again.':'無法連接。按「連接」再試一次。','Some calendars didn’t load':'有些行事曆沒有載入','Language':'語言',
+'Storage full, saved on this device':'儲存空間已滿，已存在這台裝置','Can’t sync, saved on this device':'無法同步，已存在這台裝置','Connection lost, will retry':'連線中斷，會自動再試','Offline, saved on this device':'目前離線，已存在這台裝置'}));
+const lnI=t=>lnT(t)||t,LP=[[`^(${LM})$`,(_,m)=>lnM(m)],['^(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\.?$',(_,m)=>lnM(m)],
+[`^(${LM}) (Goals & Habit|Goals|Calendar|highlights)$`,(_,m,x)=>lnM(m)+({'Goals & Habit':'目標與習慣',Goals:'目標',Calendar:'月曆',highlights:'亮點'})[x]],[`^(${LM}) (\\d+)(?: (title|notes))?$`,(_,m,d,x)=>lnM(m)+d+'日'+(x?x==='title'?'的名字':'的筆記':'')],
+[`^Go [Tt]o (${LM}|\\w{3})(?: (\\d+))?(: .*)?$`,(_,m,d,x)=>'前往 '+lnM(m)+(d?d+'日':'')+(x?'：'+x.slice(2):'')],['^Add to calendar: (.*)$',(_,x)=>'加到日曆：'+x],['^Added on (\\w{3})\\w* (\\d+)$',(_,m,d)=>`已加到 ${lnM(m)}${d}日`],
+['^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d+)$',(_,m,d)=>lnM(m)+d+'日'],['^Pages (\\d+) and (\\d+)$',(_,a,b)=>`第 ${a}、${b} 頁`],['^Week (\\d+)$',(_,n)=>`第 ${n} 週`],['^Week (\\d+)/52$',(_,n)=>`第 ${n}/52 週`],['^Notes (\\d+)$',(_,n)=>'筆記 '+n],['^Note title (\\d+)$',(_,n)=>'筆記標題 '+n],['^Goals (\\d+/\\d+)$',(_,n)=>'目標 '+n],['^Goal (\\d+)$',(_,n)=>'目標 '+n],['^Month goal (\\d+)$',(_,n)=>'本月目標 '+n],
+['^Done: (.*)$',(_,x)=>'完成：'+lnI(x)],['^((?:Places|Books|Things) To \\w+) (\\d+)$',(_,a,n)=>lnI(a)+' '+n],['^Block (\\d), cell (\\d)$',(_,a,b)=>`第 ${a} 區第 ${b} 格`],['^Outer theme (\\d)$',(_,n)=>'外圈主題 '+n],['^Habit (\\d)$',(_,n)=>'習慣 '+n],['^Habit (\\d), day (\\d+)$',(_,a,b)=>`習慣 ${a}，${b}日`],['^This week, thing (\\d)$',(_,n)=>'本週第 '+n+' 件事'],
+['^Favorite (.+)$',(_,x)=>'最愛的'+lnI(x.replace(/(^| )\w/g,c=>c.toUpperCase()))],['^In (\\d) Years$',(_,n)=>n+' 年後'],['^(Life|Work) in (\\d) years$',(_,x,n)=>n+' 年後的'+lnI(x)],['^My age in (\\d+)$',(_,y)=>y+' 年的年齡'],['^In (\\d+) I’ll be$',(_,y)=>y+' 年的我是'],['^Affirmation, in (\\d) years$',(_,n)=>n+' 年後的肯定句'],
+['^(Add photo|Replace photo|Remove photo|Undo remove): (.+)$',(_,a,x)=>({'Add photo':'加入照片','Replace photo':'更換照片','Remove photo':'移除照片','Undo remove':'復原移除'})[a]+'：'+lnI(x)],['^Added (\\d+), the board is full$',(_,n)=>`加入了 ${n} 張，板子滿了`],
+['^(\\d+) wish(?:es)?, (\\d+) done$',(_,a,b)=>`${a} 個願望，完成 ${b} 個`],[`^(\\d+) named days? in (${LM})$`,(_,n,m)=>`${lnM(m)}有 ${n} 個取了名字的日子`],['^Connected, (\\d+) calendars?$',(_,n)=>`已連接，${n} 個行事曆`],['^No matches for “([^]*)”\\.$',(_,q)=>`找不到「${q}」。`],['^Hide (.+)$',(_,x)=>'隱藏 '+x],['^Show (.+)$',(_,x)=>'顯示 '+x],['^Checkbox for (.+)$',(_,x)=>x+' 的勾選框']].map(([r,f])=>[new RegExp(r),f]);
+/* the tour, step by step: English title, then title and text in Chinese */
+const TZ={'Welcome':['歡迎','這是你的 2027 年手帳。花一分鐘看一圈，認識每個地方放什麼、怎麼用。'],
+'How Far Along':['今年過了多少','這條進度條顯示 2027 年已經過了多少。顏色跟著一年的氣溫變化，冷的月份偏藍，暖的月份偏橘。'],
+'Find Your Way':['怎麼換頁','這個選單在每一頁都一樣。按 2027 會回到封面，也會打開規劃一整年的頁面。1月到 12月是十二個月份，「回顧」用來回頭看這一年，「筆記」是自由書寫的空間，按打開的那一頁的名字可以改名。不管在哪一頁，按「今天」都會跳到這一週。用電腦時，左右拖曳或滑動也可以翻頁。'],
+'Manifestation Moodboard':['顯化 Moodboard','「3 & 5 年藍圖」寫的是你想過的生活。先用文字描述，再按板子上的一格，放進自己的照片。在字卡上寫一句「我是…」開頭的話，就像已經實現了一樣。'],
+'Start With One Word':['從一個詞開始','一年的計畫從這裡開始。選一個詞，代表你想要的 2027。它會自動出現在曼陀羅九宮格的正中央。'],
+'Fill In The Mandala':['填滿曼陀羅','在你的詞周圍寫下八個主題。每個主題會有自己的一區，可以再寫八件能做的事，加起來就是 64 個想法。'],
+'Choose Your Ten Goals':['選出十個目標','九宮格填滿後，從 64 個想法裡挑出最重要的十個，寫下來當作今年的目標。'],
+'Inside A Month':['一個月裡有什麼','選一個月份，就會出現它的頁面。先是「提問與回顧」、「目標與習慣」和「月曆」，接著是這個月的每一週。'],
+'Two Questions A Month':['每月兩個問題','第一題選一邊，寫下你的理由。第二題用自己的話回答。'],
+'Week By Week':['每一週','用自己的話寫下每一天。「本週三件事」想怎麼用都可以，也可以在這週開始前先寫好。只有在勾選框打勾的行程，才會算進「本週完成」。'],
+'Look Back':['回頭看看','到了年底，打開「回顧」，寫下今年的亮點和你的最愛，從最棒的月份到最好看的書。'],
+'Wheel Of Life':['生命之輪','替生活的八個面向打分數，從 0 到 10，年初一次、年底一次。輪子上的兩個形狀會讓你看見哪裡變了。把學到的事寫在「反思」。'],
+'A Beautiful Year':['美好的一年','願 2027 帶你更靠近想成為的自己。常回來看看，對自己誠實，也留一點時間回顧。不必把每一頁都填滿，幾句真心話就夠了。\n\n祝你有美好的一年。']};
+let LT=null;const lnTour=()=>{if(LT)return LT;LT=new Map(Object.entries({...TX,'Getting Around':'認識介面','Plan Your Year':'規劃一整年','Calendar And Check Boxes':'月曆和勾選框','Pick A Topic':'想看哪個部分？','The Whole Tour':'完整導覽','Topics':'主題','Done':'完成','Back':'上一步','Next':'下一步','Start':'開始','Begin 2027':'開始 2027','Close The Tour':'關閉導覽','Client Review':'客戶會議'}));
+ for(const s of TS){const z=TZ[s[3]];if(!z)continue;LT.set(s[3],z[0]);LT.set(s[4],z[1]);const a=s[4].split('\n\n'),b=z[1].split('\n\n');if(a[1])a.forEach((x,i)=>LT.set(x,b[i]))}return LT};
+const lnT=(t,tour)=>{if(tour&&lnTour().has(t))return LT.get(t);if(LX.has(t))return LX.get(t);for(const[r,f]of LP){const m=t.match(r);if(m)return f(...m)}return null};
+// Chinese for what only this version has: its own calendars and events, Backup, Import, and the tour cards that differ
+for(const[k,v]of Object.entries({
+'Backup':'備份','Backup And Restore':'備份和還原','Save':'儲存','Save Backup':'儲存備份','Restore From Backup':'從備份還原','Replace Everything':'全部取代','Cancel':'取消','No backup saved yet':'還沒有存過備份','Backup downloaded':'備份已下載','Couldn’t make the backup. Try again':'備份沒有做成，請再試一次','That isn’t a 2027 Planner backup':'這不是 2027 手帳的備份檔','Couldn’t restore, nothing was changed':'無法還原，內容都沒有變動',
+'What you write stays in this browser, on this computer. Clearing the browser’s data erases it, so save a backup now and then.':'你寫的內容只存在這台電腦的這個瀏覽器裡。清除瀏覽器資料會一起刪掉，所以記得偶爾存一份備份。','What you write stays in this browser, on this device. Clearing the browser’s data erases it, so save a backup now and then.':'你寫的內容只存在這台裝置的這個瀏覽器裡。清除瀏覽器資料會一起刪掉，所以記得偶爾存一份備份。',
+'Moving to another computer or browser? Open the planner there and restore your backup.':'要換電腦或瀏覽器嗎？在那邊打開手帳，再還原你的備份。','Moving to another device or browser? Open the planner there and restore your backup.':'要換裝置或瀏覽器嗎？在那邊打開手帳，再還原你的備份。',
+'Browser storage is full, not saved':'瀏覽器的儲存空間已滿，沒有存到','This browser can’t save here':'這個瀏覽器無法在這裡儲存','Saved on this device':'已存在這台裝置',
+'Import Google Calendar':'匯入 Google 日曆','Import Calendar':'匯入日曆','Import':'匯入','Choose File':'選擇檔案','Calendars to import':'要匯入的行事曆','Reading':'讀取中',
+'Bring your 2027 events over from Google Calendar and tick them off here.':'把 Google 日曆裡 2027 年的行程帶過來，在這裡打勾。','On a computer, open Google Calendar, then Settings, then Import & Export.':'用電腦打開 Google 日曆，進入「設定」，再選「匯入與匯出」。','Press Export. You get one .zip file.':'按「匯出」，會得到一個 .zip 檔。','Choose that file here.':'在這裡選擇那個檔案。',
+'The file is read in this browser and sent nowhere. It is a copy, so when Google Calendar changes, export and import again: events are updated, not doubled, and your ticks stay.':'檔案只在這個瀏覽器裡讀取，不會傳到任何地方。這是一份複本，Google 日曆有變動時，請重新匯出再匯入：行程會更新，不會重複，打過的勾也會留著。',
+'That isn’t a calendar file. Choose the .zip or .ics that Google Calendar gave you.':'這不是日曆檔。請選擇 Google 日曆匯出的 .zip 或 .ics。','Nothing in this file falls in 2027.':'這個檔案裡沒有 2027 年的行程。','Browser storage is full, nothing was imported.':'瀏覽器的儲存空間已滿，沒有匯入任何行程。',
+'Open It In Your Browser':'請用瀏覽器打開','You are inside another app’s browser, where your pages may not be kept. Open the menu of this window and choose to open it in Safari or Chrome, then start writing there.':'你現在在其他 App 內建的瀏覽器裡，寫的內容可能不會保留。請打開這個視窗的選單，選擇用 Safari 或 Chrome 開啟，再開始寫。','Got It':'知道了','Time For A Backup':'該備份了','If you don’t open the planner for about a week, this browser may erase what you wrote. A backup keeps it safe.':'如果大約一週沒有打開手帳，這個瀏覽器可能會清掉你寫的內容。存一份備份比較安心。','Later':'晚點再說',
+'Add an event':'新增行程','+ Add Event':'+ 新增行程','Event name':'行程名稱','Date':'日期','Repeat':'重複','Last Day':'最後一天','Add':'加入','Undo':'復原','Change':'修改','Remove Event?':'要移除行程嗎？','Only This Day':'只有這一天','This And Later':'這天和之後','All':'全部','Pick a date in 2027.':'請選 2027 年的日期。','The last day is before the first one.':'最後一天比第一天還早。',
+'Does Not Repeat':'不重複','Every Day':'每天','Every 2 Days':'每 2 天','Every 3 Days':'每 3 天','Every Weekday':'每個平日','Every Week':'每週','Every 2 Weeks':'每 2 週','Every Month':'每月',
+'+ Calendar':'+ 行事曆','+ New Calendar':'+ 新的行事曆','New Calendar':'新的行事曆','Untitled':'未命名','Calendar name':'行事曆名稱','New calendar name':'新行事曆的名稱','Name it, then press Enter':'取個名字，再按 Enter','Name, color and checkbox':'名稱、顏色和勾選框','Remove Calendar':'移除行事曆','No notes yet':'還沒有內容','Nothing In 2027':'2027 年沒有行程'}))LX.set(k,v);
+const lnDay=t=>t.replace(new RegExp(`^(${LM}) (\\d+), (\\d{4})$`),(_,m,d,y)=>`${y}年${lnM(m)}${d}日`);
+LP.unshift(...[['^Last backup: (.+)$',(_,d)=>'上次備份：'+lnDay(d)],['^Backup downloaded, but (\\d+) photos? could not be read$',(_,n)=>`備份已下載，但有 ${n} 張照片讀不到`],['^This replaces everything in this planner with the backup(?: from (.+))?\\. It can’t be undone\\.$',(_,d)=>`這會用${d?` ${lnDay(d)} 的`:''}備份取代這本手帳的所有內容，而且無法復原。`],
+['^(\\d+) Events?$',(_,n)=>n+' 個行程'],['^Imported (\\d+) events?\\. They are on your month and week pages now\\.$',(_,n)=>`已匯入 ${n} 個行程，現在可以在每月和每週的頁面看到。`],['^The planner holds eight calendars\\. Leave out (\\d+) more, or remove one first\\.$',(_,n)=>`手帳最多放八個行事曆。請再少選 ${n} 個，或先移除一個。`],['^Remove (\\d+) Events? Too\\?$',(_,n)=>`也移除 ${n} 個行程？`],
+['^Add an event on (.+)$',(_,d)=>`在${lnI(d)}新增行程`],['^(Added|Moved) to (.+)$',(_,a,d)=>(a==='Added'?'已加到 ':'已移到 ')+lnI(d)],['^Added on (\\w{3})\\w* (\\d+)\\. Click its name there to move or remove it\\.$',(_,m,d)=>`已加到 ${lnM(m)}${d}日。在那天按它的名字，就能換日期或移除。`],['^Color (\\d)$',(_,n)=>'顏色 '+n],['^Change (.+)$',(_,x)=>'修改 '+x],['^Remove (.+)$',(_,x)=>'移除 '+x]].map(([r,f])=>[new RegExp(r),f]));
+Object.assign(TZ,{
+'Month Calendar':['月曆','可以幫任何一天取名字，例如「野餐日」。按日期會打開那一週。'],
+'Add An Event':['新增行程','按一天裡的空白處，輸入名稱，再選日期、多久重複一次和放進哪個行事曆，最後按「加入」。'],
+'Change An Event':['修改行程','做完就打勾。按行程的名字可以改名、換日期或改重複方式，改完按「儲存」。按垃圾桶可以移除。如果是重複的行程，可以選只改這一天、這天和之後，或全部。'],
+'Your Own Calendars':['建立自己的行事曆','行事曆用顏色把行程分類，一開始有「工作」和「生活」。按「+ 行事曆」可以再新增，最多八個。按名字可以改名或換顏色，按彩色方塊可以隱藏或顯示它的行程。想帶入 Google 日曆的 2027 行程，按 i，再選「匯入 Google 日曆」。'],
+'Check Boxes':['勾選框','每個行事曆可以選擇要不要有勾選框。按它的名字，打開「勾選框」，行程就能打勾；像生日這種只需要看到的，可以關掉。在這裡試試開關：'],
+'Recap':['每月回顧','每個取了名字的日子，都會在這裡長成一顆細胞。那天的行程和文字越多，細胞就越大。按一下會打開那一週。'],
+'You’re Ready':['可以開始了','你寫的內容都會自動儲存，但只存在這個瀏覽器裡，記得偶爾做一份備份。改錯了可以按 Ctrl Z（Mac 是 Command Z）復原。三條線會打開小選單：地球可以切換中文和英文，放大鏡可以搜尋每一頁，往下的箭頭是「備份」，圓形箭頭會立刻儲存。按 i 可以隨時選一個主題，重看那部分。如果有東西不能用，或你有任何想法，請按信封留下意見。']});
+const TX={'Calendar And Events':'月曆和行程','Search And Backup':'搜尋和備份','Yoga':'瑜珈'};
+let lnZ=(ls('p27lang')||(/^zh/i.test(navigator.language)?'zh':'en'))==='zh';
+const L=t=>lnZ&&lnT(t)||t,lnD=(m,q)=>lnZ?`${m+1}月${q}日`:`${SM[m]} ${q}`;
+const LS='.ge,#wbn,#wbd,#edt,#edl,#lg,#gcs label,#bdt,#bdc,#wdl,#gdl button,.t1,#eal,#iml span,#gcl span,.gr,#lng,#tl,textarea,script,style',LA=['placeholder','title','data-tip','aria-label','alt'],LN=new WeakMap();
+const lnOne=(o,k,now,set,to)=>{let r=LN.get(o);if(!r)LN.set(o,r={});const s=r[k],en=s&&s[1]===now?s[0]:now;if(!lnZ){if(s){delete r[k];if(en!==now)set(en)}return}if(s&&s[1]===now)return;const z=to(en);if(z&&z!==now){r[k]=[now,z];set(z)}};
+function lnText(n){const p=n.parentElement;if(!p||!n.data.trim()||p.closest(LS))return;
+ lnOne(n,'t',n.data,v=>n.data=v,d=>{const t=d.trim().replace(/[ \t\r]+/g,' '),hit=p.closest('#hits button');
+  if(hit&&p.tagName!=='SMALL')return;const nb=p.closest('#sub [data-go^=memo],#prev[data-go^=memo],#next[data-go^=memo]');if((nb||hit)&&[1,2,3].some(i=>String(get('memo/p'+i)||'').trim()===t))return;
+  let z=p.matches('.mp .no>span')?'月':p.closest('#bdw,#eac,#tv')&&t==='Calendar'?'行事曆':null;z??=lnT(t,p.closest('#tour'));return z&&d.replace(d.trim(),()=>z)})}
+function lnAttr(e){const raw=e.closest('.ge:not(#edl),#wbn,#wbd,#wdl');for(const a of LA){const v=e.getAttribute(a);if(!v)continue;if(raw&&!/^Done: /.test(v)&&!LN.get(e)?.[a])continue;if(raw&&lnZ){lnOne(e,a,v,x=>e.setAttribute(a,x),t=>'完成：'+t.slice(6));continue}lnOne(e,a,v,x=>e.setAttribute(a,x),t=>lnT(t.trim().replace(/\s+/g,' '),e.closest('#tour')))}}
+function lnWalk(r){if(r.nodeType===3)return lnText(r);if(r.nodeType!==1)return;const w=document.createTreeWalker(r,5);let n=r;do n.nodeType===3?lnText(n):lnAttr(n);while(n=w.nextNode())}
+const lnSee=l=>{if(!lnZ)return;for(const m of l){if(m.type==='childList')for(const n of m.addedNodes){if(n.isConnected)lnWalk(n)}else if(m.type==='characterData')lnText(m.target);else lnAttr(m.target)}lnOb.takeRecords()},lnOb=new MutationObserver(lnSee),lnNow=()=>lnSee(lnOb.takeRecords());
+lnOb.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:LA});
+const lnMark=()=>{document.documentElement.lang=lnZ?'zh-Hant':'en';const t=lnZ?'English':'中文',g=$('#lng'),b=$('#tl');g.dataset.tip=t;g.setAttribute('aria-label',t);b.lastChild.textContent=t;b.setAttribute('aria-label',t);g.lang=b.lang=lnZ?'en':'zh-Hant'};
+// called before anything is measured or painted from stored values: takes over a choice made here or on another device
+function lnSync(){const l=get('cal/lang');if(l!=='zh'&&l!=='en'||(l==='zh')===lnZ)return false;lnZ=l==='zh';ls('p27lang',l);lnMark();lnWalk(document.body);lnOb.takeRecords();document.title=L('2027 Planner');return true}
+for(const q of['#lng','#tl'])$(q).onclick=()=>{put('cal/lang',lnZ?'en':'zh');if(!lnSync())return;show(cur,true);if($('#tour').open){tI<0?tMenu():tStep(tI);$('#tl').focus({preventScroll:true})}};
 const say=t=>{const b=$('#rf'),bad=/full|can’t save/.test(t);b.dataset.s=bad?'bad':'';$('#sb').textContent=bad?t:'';$('#sb').hidden=!bad};
 const unA=[],unB=[];let unCur=null,unT=0,unTick=false,unOff=false,unIme=false;
 addEventListener('compositionstart',()=>unIme=true,true);addEventListener('compositionend',()=>unIme=false,true);
@@ -709,7 +813,7 @@ async function flush(){if(!ready||busy||dead)return;busy=true;let again=0;
  busy=false;if(again){clearTimeout(tm);tm=setTimeout(flush,again)}}
 
 /* paint values into the page without touching the field being typed in */
-function fill(){mmSync();const a=document.hasFocus()?document.activeElement:null;
+function fill(){if(lnSync()&&!$('dialog[open]')){show(cur,true);return}mmSync();const a=document.hasFocus()?document.activeElement:null;
  for(const e of $$('[data-k]')){const v=get(e.dataset.k);if(e.type==='checkbox')e.checked=!!v;else if(e!==a){const x=v==null?(e.type==='range'?'0':''):String(v);if(e.value!==x)e.value=x}}
  for(const e of $$('[data-h]'))e.setAttribute('aria-pressed',!!get(e.dataset.h));for(const e of $$('[data-side]'))e.setAttribute('aria-pressed',get(e.dataset.side)===e.dataset.v);tally();paintG();paintB();paintF()}
 function paintF(){const g=$('.fg');if(!g)return;const m=(+get('review/fm')||4)-1,p=g.closest('.spread');p.querySelector('.art').style.setProperty('--i',`var(--a-m${p2(m+1)})`);g.querySelector('.pt').style.backgroundImage=`var(--a-b${p2(m+1)})`;for(const e of p.querySelectorAll('.page'))e.style.setProperty('--c',AC[m])}
@@ -729,12 +833,12 @@ const mmEsc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const mmTab=(i,on)=>`<button data-go="memo${i}" ${on?'aria-current="page" title="Click To Rename"':''}><span>${mmEsc(NM['memo'+i])}</span>${on?'<svg class="mmp" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 23l1.4-5.6L19 4.8a2 2 0 0 1 2.8 0l1.4 1.4a2 2 0 0 1 0 2.8L10.6 21.6z"/></svg>':''}</button>`;
 function mmSync(){for(const i of[1,2,3]){const id='memo'+i,t=String(get('memo/p'+i)||'').trim()||'Notes '+i;if(NM[id]===t)continue;NM[id]=t;R.find(a=>a[0]===id)[1]=t;
  const s=$(`#sub [data-go="${id}"] span`);if(s)s.textContent=t;for(const q of['#prev','#next'])if($(q).dataset.go===id)$(q).querySelector('span').textContent=t}}
-function mmEdit(b){const id=b.dataset.go,k='memo/p'+id[4],old=get(k)||'',e=document.createElement('input');e.className='mme';e.maxLength=40;e.value=old||NM[id];e.placeholder='Notes '+id[4];e.setAttribute('aria-label','Name of this notes page');e.autocomplete='off';e.enterKeyHint='done';
+function mmEdit(b){const id=b.dataset.go,k='memo/p'+id[4],old=get(k)||'',e=document.createElement('input');e.className='mme';e.maxLength=40;e.value=old||L(NM[id]);e.placeholder='Notes '+id[4];e.setAttribute('aria-label','Name of this notes page');e.autocomplete='off';e.enterKeyHint='done';
  let over=false;const w=()=>e.style.setProperty('--w',Math.max(6,[...(e.value||e.placeholder)].reduce((a,c)=>a+(c>'\u2e80'?1.9:1),0)+1)+'ch');
- const end=(keep,back)=>{if(over)return;over=true;const v=e.value.trim(),n=v==='Notes '+id[4]?'':v;if(keep&&n!==old)put(k,n);fill();if(!e.isConnected)return;const h=document.createElement('div');h.innerHTML=mmTab(+id[4],true);const c=h.firstChild;e.replaceWith(c);if(back)c.focus({preventScroll:true})};
+ const end=(keep,back)=>{if(over)return;over=true;const v=e.value.trim(),n=v==='Notes '+id[4]||v===L('Notes '+id[4])?'':v;if(keep&&n!==old)put(k,n);fill();if(!e.isConnected)return;const h=document.createElement('div');h.innerHTML=mmTab(+id[4],true);const c=h.firstChild;e.replaceWith(c);if(back)c.focus({preventScroll:true})};
  e.addEventListener('input',w);e.addEventListener('blur',()=>end(true));e.addEventListener('keydown',x=>{if(x.isComposing||x.keyCode===229)return;if(x.key==='Enter'){x.preventDefault();end(true,true)}else if(x.key==='Escape'){x.stopPropagation();end(false,true)}});
  addEventListener('pagehide',()=>end(true),{once:true,capture:true});w();b.replaceWith(e);e.focus({preventScroll:true});e.select()}
-function lineUp(){sdOpen();const t=$$('#tabs button'),box=$('#tabs'),w=e=>e.getBoundingClientRect().width;for(const e of t)e.style.marginLeft='';if(t.length<4||innerWidth<=640||document.documentElement.classList.contains('side'))return;
+function lineUp(){lnNow();sdOpen();const t=$$('#tabs button'),box=$('#tabs'),w=e=>e.getBoundingClientRect().width;for(const e of t)e.style.marginLeft='';if(t.length<4||innerWidth<=640||document.documentElement.classList.contains('side'))return;
  const s=getComputedStyle(box),fg=parseFloat(s.columnGap)||0,room=box.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),g=(room-t.reduce((a,e)=>a+w(e),0))/(t.length-1);if(g<fg)return;
  for(const e of t.slice(1))e.style.marginLeft=g-fg-.01+'px'}
 addEventListener('resize',lineUp);document.fonts?.ready.then(lineUp);document.fonts?.addEventListener?.('loadingdone',lineUp);
@@ -782,8 +886,8 @@ async function events(c,a,b,fresh){const out=[];let pageToken;
   for(const e of p.events||[])if(e.status!=='cancelled')out.push({...e,cal:c.id});if(!(pageToken=p.nextPageToken))break}
  return out}
 let rfT,got={};try{got=JSON.parse(localStorage.getItem('p27gc'))||{}}catch{}const day0=()=>new Date().toLocaleDateString('en-CA'),due=k=>got[k]!==day0(),mark=k=>{got[k]=day0();try{localStorage.setItem('p27gc',JSON.stringify(got))}catch{}};setInterval(()=>{if(!document.hidden)loadG()},6e5);const rfs=(t,c)=>{const b=$('#rf');b.className=c||'';b.lastChild.textContent=t};
-$('#rf').onclick=async()=>{const b=$('#rf');if(b.className==='on')return;clearTimeout(rfT);rfs('Saving','on');const t=Date.now(),had=got.cals,cal=false;got={};if(!cal&&had)got.cals=had;
- const[a,c]=await Promise.all([save(),cal?loadG(true):true]);await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t))));const ok=a&&c;rfs(ok?'Saved':'Try Again',ok?'ok':'');rfT=setTimeout(()=>rfs('Save'),2000)};
+$('#rf').onclick=async()=>{const b=$('#rf');if(b.className==='on')return;clearTimeout(rfT);rfs('Saving','on');const t=Date.now(),had=got.cals,cal=gX?.on();got={};if(!cal&&had)got.cals=had;
+ const[a,c]=await Promise.all([save(),cal?gX.refresh():true]);await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t))));const ok=a&&c;rfs(ok?'Saved':'Try Again',ok?'ok':'');rfT=setTimeout(()=>rfs('Save'),2000)};
 async function loadG(fresh){return;const r=range(),run=++gRun;if(!r){note();return}if(gOff){$('#gb').hidden=false;return}
  const key=cur,sk=cur+'|'+(get('cal/off')||''),old=due(sk);if(fresh)note();
  try{if(run!==gRun)return;
@@ -800,7 +904,7 @@ const tick=c=>{let o=get('cal/tick');try{o=JSON.parse(o)}catch{o=null}return Arr
 function evt(e){const r=document.createElement('div'),c=document.createElement('input'),n=document.createElement('a'),s=document.createElement('span');r.className='e';c.type='checkbox';c.className='ck';c.style.setProperty('--c',e.k);c.dataset.k=e.id;c.checked=!!e.id&&!!get(e.id);c.setAttribute('aria-label','Done: '+e.name);
  if(e.t){const t=document.createElement('time');t.textContent=e.t;s.append(t)}s.append(e.name);n.title=e.name;
  if(/^https:\/\//.test(e.url||'')){n.href=e.url;n.target='_blank';n.rel='noopener'}n.append(s);if(e.id)r.append(c);else{const i=document.createElement('i');i.style.setProperty('--k',e.k);r.append(i)}r.append(n);return r}
-function dayList(day,l){return dayEdit(day);const[,m,d]=day.split('-').map(Number);$('#edt').textContent=`${MN[m-1]} ${d}`;$('#edl').replaceChildren(...l.map(e=>evt(e)));$('#ed').showModal()}
+function dayList(day,l){return dayEdit(day);const[,m,d]=day.split('-').map(Number);$('#edt').textContent=L(`${MN[m-1]} ${d}`);$('#edl').replaceChildren(...l.map(e=>evt(e)));$('#ed').showModal()}
 /* recap web: one cell per named day, scattered, no hierarchy; the bigger the fuller the day, in the colour of its busiest calendar */
 function webData(m){const hide=new Set(String(get('cal/hide')||'').split(/[,，、]/).map(x=>x.trim().toLowerCase()).filter(Boolean)),seen=new Set(),by={};
  for(const e of evAll()){const ci=cals.findIndex(c=>c.id===e.cal),all=!!e.start?.date,name=String(e.summary||'(No title)').trim();if(ci<0||!shown(cals[ci])||seen.has(e.id)||hide.has(name.toLowerCase()))continue;seen.add(e.id);
@@ -812,13 +916,13 @@ function webData(m){const hide=new Set(String(get('cal/hide')||'').split(/[,，�
  return[...G].map(([k,g])=>{const D=g.days,ev=D.flatMap(d=>d.ev),run=D.every((d,i)=>!i||d.q===D[i-1].q+1);let was=0;
   // a run that began last month keeps counting
   if(run&&D[0].q===1)for(let a=m,q=1;;){if(--q<1){if(--a<0)break;q=dim(a)}if(nm(a,q).toLowerCase()!==k)break;was++}
-  D.forEach((d,i)=>d.n=was+i+1);return{...g,c:ev.length?busy(ev):hue(k),n:Math.max(D.length,ev.length+Math.max(...D.map(d=>Math.ceil(d.tx.length/60)+(d.tx.match(/\n+/g)||[]).length))),sub:D.length===1?(was?`${SM[m]} ${D[0].q}, Day ${D[0].n}`:`${SM[m]} ${D[0].q}`):run?`${SM[m]} ${D[0].q}–${D[D.length-1].q}`:`${D.length} Days`}})}
+  D.forEach((d,i)=>d.n=was+i+1);return{...g,c:ev.length?busy(ev):hue(k),n:Math.max(D.length,ev.length+Math.max(...D.map(d=>Math.ceil(d.tx.length/60)+(d.tx.match(/\n+/g)||[]).length))),sub:D.length===1?(was?lnD(m,D[0].q)+(lnZ?`，第 ${D[0].n} 天`:`, Day ${D[0].n}`):lnD(m,D[0].q)):run?lnZ?`${m+1}月${D[0].q}–${D[D.length-1].q}日`:`${SM[m]} ${D[0].q}–${D[D.length-1].q}`:lnZ?`${D.length} 天`:`${D.length} Days`}})}
 let webK='';const still=matchMedia('(prefers-reduced-motion:reduce)');
 const CT=[20,36,44,54,66,80,94],cellN=n=>n>12?6:n>7?5:n>4?4:n>2?3:n>1?2:1;
 // one cell from the sheet: size step q, shape v, in its calendar's colour (8 day titles, 9 grey for "n More")
 const cell=(i,m,q,v,c,z)=>{const t=CT[q],y=CT.slice(0,q).reduce((a,b)=>a+b,0),g=c<0?9:c;i.style.cssText=`width:${t*z}px;height:${t*z}px;background:var(--a-cell) ${-(g*3+v%3)*t*z}px ${-y*z}px/${30*94*z}px ${394*z}px no-repeat`;return t*z};
 function paintW(){const w=$('#web');if(!w)return;const m=+w.dataset.m,W=w.clientWidth,H=w.clientHeight,box=$('#wbn'),svg=w.querySelector('svg'),all=webData(m),phone=innerWidth<=640;if(!W||!H)return;
- const key=[cur,W,H,document.fonts?.status,JSON.stringify(all)].join('|');if(key===webK&&box.dataset.on===cur)return;webK=key;box.dataset.on=cur;
+ const key=[cur,lnZ,W,H,document.fonts?.status,JSON.stringify(all)].join('|');if(key===webK&&box.dataset.on===cur)return;webK=key;box.dataset.on=cur;
  $('#wbs').textContent=all.length?(n=>`${n} named ${n===1?'day':'days'} in ${MN[m]}`)(all.reduce((a,x)=>a+x.days.length,0)):'Name a day and it grows here';
  const max=phone?12:31,cut=all.length>max?max-1:all.length,rest=all.slice(cut);
  box.textContent='';svg.textContent='';const E=21,cx=W*.5,top=phone?64:70,cy=(top+H-E)*.5,few=cut,N=[];
@@ -832,9 +936,9 @@ function paintW(){const w=$('#web');if(!w)return;const m=+w.dataset.m,W=w.client
   el('path',{id:'ta'+id,d:`M${h} ${h+r}A${r} ${r} 0 0 1 ${h} ${h-r}A${r} ${r} 0 0 1 ${h} ${h+r}`});el('path',{id:'tb'+id,d:`M${h} ${h-rb}A${rb} ${rb} 0 0 0 ${h} ${h+rb}A${rb} ${rb} 0 0 0 ${h} ${h-rb}`});
   for(const k of['u','t'])for(const[t,p]of[[tx,'ta'],[sub,'tb']])if(t){const e=el('text',{class:k+(p==='tb'?' s':'')}),w=document.createElementNS(NS,'textPath');w.setAttribute('href','#'+p+id);w.setAttribute('startOffset','50%');w.textContent=t;e.append(w)}
   return{el:b,w:D,h:D}};
- const say1=(t,l)=>{$('#ea').hidden=true;$('#edt').textContent=t;$('#edl').replaceChildren(...l.map(evt));if(!l.length)$('#edl').textContent='Nothing on the calendar this day';$('#ed').showModal()},day=(x,d)=>go('w'+p2(wkOf(new Date(2027,m,d.q)))),whole=x=>day(x,x.days[0]);
- all.slice(0,cut).forEach(x=>N.push(Object.assign(mk(x.c,x.n,x.name,x.sub,()=>whole(x)),{o:x,kn:x.days.length>1?x.days.map(d=>({c:d.c,name:'Day '+d.n,tip:`${SM[m]} ${d.q}`,d})):x.days[0].ev})));
- if(rest.length)N.push(mk(-1,2,`${rest.length} More`,'',()=>say1(MN[m],rest.map(x=>({name:x.name,k:CC[x.c]||'#b0584f',t:x.sub})))));
+ const say1=(t,l)=>{$('#ea').hidden=true;$('#edt').textContent=t;$('#edl').replaceChildren(...l.map(evt));if(!l.length)$('#edl').textContent=L('Nothing on the calendar this day');$('#ed').showModal()},day=(x,d)=>go('w'+p2(wkOf(new Date(2027,m,d.q)))),whole=x=>day(x,x.days[0]);
+ all.slice(0,cut).forEach(x=>N.push(Object.assign(mk(x.c,x.n,x.name,x.sub,()=>whole(x)),{o:x,kn:x.days.length>1?x.days.map(d=>({c:d.c,name:lnZ?`第 ${d.n} 天`:'Day '+d.n,tip:lnD(m,d.q),d})):x.days[0].ev})));
+ if(rest.length)N.push(mk(-1,2,lnZ?`還有 ${rest.length} 個`:`${rest.length} More`,'',()=>say1(L(MN[m]),rest.map(x=>({name:x.name,k:CC[x.c]||'#b0584f',t:x.sub})))));
  // blue-noise start: each cell takes the emptiest of many random spots
  for(const n of N){let best=-1e9;for(let k=0;k<60;k++){const x=E+n.w/2+rnd()*(W-2*E-n.w),y=top+n.h/2+rnd()*(H-E-top-n.h);let g=1e9;for(const q of N)if(q.x!=null&&q!==n)g=Math.min(g,Math.hypot(q.x-x,q.y-y)-(q.w+n.w)/2);if(few<5)g=Math.min(g,60)-Math.max(0,Math.hypot(x-cx,(y-cy)*.8)-170);if(g>best||n.x==null){best=g;n.x=x;n.y=y}}}
  // settle: even spreading, cells never overlap each other or the page edge
@@ -857,7 +961,7 @@ function paintW(){const w=$('#web');if(!w)return;const m=+w.dataset.m,W=w.client
   for(const[a,b]of net(Q))line(Q[a],Q[b],.35+Math.min(b*.06,.6));w.classList.add('hz');const xs=[bx-bw/2,bx+bw/2,...D.flatMap(d=>[d.x-d.w/2,d.x+d.w/2])],ys=[by-bh/2,by+bh/2,...D.flatMap(d=>[d.y-d.h/2,d.y+d.h/2])];zone=[Math.min(...xs)-24,Math.min(...ys)-24,Math.max(...xs)+24,Math.max(...ys)+24]};
  let pk=0;const hush=()=>{clearTimeout(pk);dn.classList.remove('pk');dn.querySelector('button.pk')?.classList.remove('pk');for(const o of dn.querySelectorAll('.pop')){if(o.dataset.out)continue;o.dataset.out=1;o.style.pointerEvents='none';o.animate({opacity:0},{duration:still.matches?0:220,fill:'both'}).onfinish=()=>o.remove()}},unpeek=()=>{clearTimeout(pk);pk=setTimeout(hush,160)};
  const peek=(e,d)=>{clearTimeout(pk);if(e.dataset.out||e.classList.contains('pk'))return;hush();dn.classList.add('pk');e.classList.add('pk');const o=document.createElement('div'),l=document.createElement('div');o.className='pop';l.className='ge';o.style.setProperty('--x','0px');o.style.setProperty('--y','0px');
-  if(d.ev.length)l.append(...d.ev.map(evt));else l.textContent=d.tx?d.tx.length>160?d.tx.slice(0,160)+'…':d.tx:'No notes yet';o.append(l);o.onpointerenter=()=>clearTimeout(pk);o.onpointerleave=v=>{if(v.pointerType!=='touch')unpeek()};dn.append(o);
+  if(d.ev.length)l.append(...d.ev.map(evt));else l.textContent=d.tx?d.tx.length>160?d.tx.slice(0,160)+'…':d.tx:L('No notes yet');o.append(l);o.onpointerenter=()=>clearTimeout(pk);o.onpointerleave=v=>{if(v.pointerType!=='touch')unpeek()};dn.append(o);
   const X=e.offsetLeft,Y=e.offsetTop,h=e.offsetHeight,pw=o.offsetWidth,ph=o.offsetHeight,up=Y+h+ph>H-8&&Y-ph>top-10,x=Math.max(10,Math.min(W-10-pw,X+14)),y=up?Y-ph:Math.min(Y+h,H-8-ph);o.style.left=x+'px';o.style.top=y+'px';if(up)o.classList.add('up');
   if(zone)zone=[Math.min(zone[0],x-16),Math.min(zone[1],y-16),Math.max(zone[2],x+pw+16),Math.max(zone[3],y+ph+16)]};
  let zone=null,shut=0,fresh=false;$('#ed').onclose=()=>off();
@@ -883,7 +987,7 @@ function lgAway(e){if(!e.target.closest?.('#lgp,#lg .nm'))lgClose()}
 function lgKey(e){if(e.key==='Escape'){e.stopPropagation();lgClose(true)}}
 function lgOpen(c,i,n){const was=$('#lgp')?.dataset.c;lgClose();if(was===c.id)return;const sp=$('#lg').closest('.spread'),nm=()=>[...$('#lg').querySelectorAll('.nm')].find(b=>b.dataset.lg==='n'+c.id),p=document.createElement('div'),l=document.createElement('span'),w=document.createElement('button');
  p.id='lgp';p.dataset.c=c.id;p.setAttribute('role','dialog');p.setAttribute('aria-label',n);l.textContent='Checkbox';w.type='button';w.setAttribute('role','switch');w.setAttribute('aria-label','Checkbox for '+n);w.setAttribute('aria-checked',tick(c));w.style.setProperty('--k',CC[c.k]);
- p.onclick=()=>{const on=!tick(c);put('cal/tick',JSON.stringify(cals.filter(k=>k===c?on:tick(k)).map(k=>k.id)));w.setAttribute('aria-checked',on);paintG()};const ic=document.createElement('i');ic.setAttribute('aria-hidden',true);p.append(calName(c),ic,l,w,calMore(c));sp.append(p);
+ p.onclick=()=>{const on=!tick(c);put('cal/tick',JSON.stringify(cals.filter(k=>k===c?on:tick(k)).map(k=>k.id)));w.setAttribute('aria-checked',on);paintG()};const ic=document.createElement('i');ic.setAttribute('aria-hidden',true);p.append(...(c.g?[]:[calName(c)]),ic,l,w,...(c.g?[]:[calMore(c)]));sp.append(p);
  const S=sp.getBoundingClientRect(),z=S.width/sp.offsetWidth,a=nm().getBoundingClientRect(),h=p.offsetHeight,wd=p.offsetWidth,ph=innerWidth<=640;
  let x=ph?(a.right-S.left)/z-wd:($('#lg').closest('.no').getBoundingClientRect().right-S.left)/z+7,y=ph?(a.bottom-S.top)/z+2:((a.top+a.bottom)/2-S.top)/z-h/2;
  p.style.left=Math.max(8,x)+'px';p.style.top=Math.min(y,S.height/z-h-10)+'px';nm().setAttribute('aria-expanded',true);w.focus({preventScroll:true});addEventListener('pointerdown',lgAway,true);addEventListener('keydown',lgKey,true)}
@@ -897,36 +1001,38 @@ function paintG(){calSync();if($('#web'))return paintW();legend();const box=$$('
   for(let n=0;n<400&&(n===0||long&&d<z);n++){const s=iso(d);(by[s]??=[]).push({f:e.id,name,k:CC[cals[ci].k],url:e.htmlLink,at:all||s!==first?-1:+a,id:evk(a.getMonth(),e.id,cals[ci])});d.setDate(d.getDate()+1)}}
  if(!month){const u=new Map();for(const b of box)for(const e of (by[b.dataset.ge]||[]).sort((x,y)=>x.at-y.at))if(e.id&&!u.has(e.id))u.set(e.id,e);WE=[...u.values()];weekDone()}
  for(const b of box){const l=(by[b.dataset.ge]||[]).sort((x,y)=>x.at-y.at),phone=innerWidth<=640,room=month?(phone?2:$('.mp').style.getPropertyValue('--r')>5?4:5):b.previousElementSibling?4:5,max=l.length>room?room-1:l.length,sg=JSON.stringify([max,l]);if(b.dataset.sg===sg)continue;b.dataset.sg=sg;b.textContent='';
-  for(const e of l.slice(0,max)){const n=evt(e);n.querySelector('a').onclick=()=>dayEdit(b.dataset.ge,e.f);b.append(n)}
-  if(l.length>max){const m=document.createElement('button');m.textContent=`${l.length-max} More`;m.onclick=()=>dayList(b.dataset.ge,l);b.append(m)}}}
+  for(const e of l.slice(0,max)){const n=evt(e);n.querySelector('a').onclick=v=>{v.preventDefault();dayEdit(b.dataset.ge,e.f)};b.append(n)}
+  if(l.length>max){const m=document.createElement('button');m.textContent=lnZ?`還有 ${l.length-max} 個`:`${l.length-max} More`;m.onclick=()=>dayList(b.dataset.ge,l);b.append(m)}}}
 let gcE='';const gcT=()=>{},gcGo=()=>{},calList=()=>{};
 /* typed events: ev/<id> = {"n":name,"d":first day,"c":calendar number,"r":repeat,"u":last day,"x":[days left out],"o":minute of the day, imported events only}, shown the way calendar events are.
    A tick is xMM/<id>, or xMM/<id>_<yyyymmdd> for one date of a repeating event */
 const RP=[['','Does Not Repeat'],['d','Every Day'],['2','Every 2 Days'],['3','Every 3 Days'],['k','Every Weekday'],['w','Every Week'],['f','Every 2 Weeks'],['m','Every Month']],isDay=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s)),E0='2026-12-28',E1='2028-01-02';
-const dOf=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},plus=(s,n)=>{const d=dOf(s);d.setDate(d.getDate()+n);return iso(d)},gap=(a,b)=>Math.round((dOf(b)-dOf(a))/864e5),dayN=s=>`${MN[+s.slice(5,7)-1]} ${+s.slice(8)}`;
+const dOf=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},plus=(s,n)=>{const d=dOf(s);d.setDate(d.getDate()+n);return iso(d)},gap=(a,b)=>Math.round((dOf(b)-dOf(a))/864e5),dayN=s=>L(`${MN[+s.slice(5,7)-1]} ${+s.slice(8)}`);
 function evp(f){let e;try{e=JSON.parse(S.ev?.[f]||'null')}catch{}if(!e||typeof e.n!=='string'||!e.n.trim()||!isDay(e.d)||!Number.isInteger(e.c))return null;const r=RP.some(x=>x[0]===e.r)?e.r:'';return{n:e.n,d:e.d,c:e.c,...(Number.isInteger(e.o)?{o:e.o}:{}),...(r?{r,...(isDay(e.u)?{u:e.u}:{}),...(Array.isArray(e.x)?{x:e.x.filter(isDay)}:{})}:{})}}
 // the days one event falls on, from a up to and including b; a monthly 31st uses the month's last day
 function evDays(e,a,b){if(!e.r)return e.d>=a&&e.d<=b?[e.d]:[];const out=[],end=[b,e.u||E1,E1].sort()[0],skip=new Set(e.x);
  if(e.r==='m'){const q=+e.d.slice(8),d=dOf(e.d);for(let k=0;k<60;k++){const y=d.getFullYear(),m=d.getMonth()+k,s=iso(new Date(y,m,Math.min(q,new Date(y,m+1,0).getDate())));if(s>end)break;if(s>=a&&!skip.has(s))out.push(s)}return out}
  const step={d:1,2:2,3:3,k:1,w:7,f:14}[e.r];let s=e.d;if(s<a)s=plus(s,Math.ceil(gap(s,a)/step)*step);for(let k=0;s<=end&&k<400;k++,s=plus(s,step))if(!skip.has(s)&&(e.r!=='k'||dOf(s).getDay()%6))out.push(s);return out}
 const evId=(f,e,s)=>e.r?f+'_'+s.replaceAll('-',''):f,evTick=(f,e,s)=>`x${s.slice(5,7)}/${evId(f,e,s)}`,evIds=()=>{const o={},l=Object.keys(S.ev||{});for(const f of l)o[f]=+(/"o":(\d+)/.exec(S.ev[f])?.[1]??1440);return l.sort((a,b)=>o[a]-o[b]||(a<b?-1:1))};
-const evAll=()=>{const r=range();if(!r)return[];const a=iso(r[0]),b=plus(iso(r[1]),-1);return evIds().flatMap(f=>{const e=evp(f);return e?evDays(e,a,b).map(s=>({id:evId(f,e,s),cal:'l'+e.c,summary:e.n,start:{date:s},end:{date:plus(s,1)}})):[]})};
+let gX=null;// the connection to Google Calendar, online version only
+const own=()=>cals.filter(c=>!c.g),evSeen=()=>{const l=evIds(),x=gX?.aside();return x?.size?l.filter(f=>!x.has(f.slice(0,9))):l};
+const evAll=()=>{const r=range();if(!r)return[];const a=iso(r[0]),b=plus(iso(r[1]),-1);return evSeen().flatMap(f=>{const e=evp(f);return e?evDays(e,a,b).map(s=>({id:evId(f,e,s),cal:'l'+e.c,summary:e.n,start:{date:s},end:{date:plus(s,1)}})):[]}).concat(gX?.events(a,b)||[])};
 const evAdd=s=>`<button type="button" class="ad" data-ad="${s}" aria-label="Add an event on ${dayN(s)}"><span>+ Add Event</span></button>`;
 // calendars people make: cal/list = [{"i":number,"n":name,"k":colour}]; the objects stay the same while their values change
-const calList0=()=>{let l;try{l=JSON.parse(get('cal/list'))}catch{}l=Array.isArray(l)?l.filter((c,j)=>c&&Number.isInteger(c.i)&&typeof c.n==='string'&&c.k in CC&&l.findIndex(x=>x?.i===c.i)===j).slice(0,8):[];return l.length?l:[{i:0,n:'Work',k:0},{i:1,n:'Life',k:1}]};
+const calList0=()=>{let l;try{l=JSON.parse(get('cal/list'))}catch{}l=Array.isArray(l)?l.filter((c,j)=>c&&Number.isInteger(c.i)&&typeof c.n==='string'&&c.k in CC&&l.findIndex(x=>x?.i===c.i)===j).slice(0,8):[];return l.length?l:[{i:0,n:L('Work'),k:0},{i:1,n:L('Life'),k:1}]};
 const calObj=new Map();
-function calSync(){cals=calList0().map(c=>{const o=calObj.get(c.i)||{};calObj.set(c.i,o);return Object.assign(o,{id:'l'+c.i,i:c.i,k:c.k,name:c.n.trim()||'Untitled'})})}
+function calSync(){cals=calList0().map(c=>{const o=calObj.get(c.i)||{};calObj.set(c.i,o);return Object.assign(o,{id:'l'+c.i,i:c.i,k:c.k,name:c.n.trim()||L('Untitled')})}).concat(gX?.cals()||[])}
 const calPut=l=>{put('cal/list',JSON.stringify(l));calSync()};
 function calMake(n){const l=calList0(),used=new Set(l.map(c=>c.k)),ks=[...CC.keys()];let i=0;for(const c of l)i=Math.max(i,c.i+1);for(const f in S.ev||{})i=Math.max(i,(evp(f)?.c??-1)+1);
  const on=cals.filter(tick).map(c=>c.id);put('cal/off',JSON.stringify(cals.filter(c=>!shown(c)).map(c=>c.id)));if(get('cal/tick'))put('cal/tick',JSON.stringify([...on,'l'+i]));calPut([...l,{i,n,k:ks.find(k=>!used.has(k))??0}]);paintG();return cals.find(c=>c.i===i)}
 // under the month name: one more calendar, opened at once so it can be named
-function calNew(){if(cals.length>7)return'';const b=document.createElement('button');b.type='button';b.className='cn';b.dataset.lg='new';b.textContent='+ Calendar';b.title='New Calendar';b.onclick=()=>{const c=calMake('New Calendar');lgClose();lgOpen(c,0,c.name);const i=$('#lgp input');i.focus({preventScroll:true});i.select()};return b}
+function calNew(){if(own().length>7)return'';const b=document.createElement('button');b.type='button';b.className='cn';b.dataset.lg='new';b.textContent=L('+ Calendar');b.title='New Calendar';b.onclick=()=>{const c=calMake(L('New Calendar'));lgClose();lgOpen(c,0,c.name);const i=$('#lgp input');i.focus({preventScroll:true});i.select()};return b}
 function calName(c){const i=document.createElement('input');i.value=c.name;i.maxLength=24;i.autocomplete='off';i.setAttribute('aria-label','Calendar name');i.onclick=e=>e.stopPropagation();i.oninput=()=>{calPut(calList0().map(x=>x.i===c.i?{...x,n:i.value}:x));paintG()};i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)lgClose(true)};return i}
 function calMore(c){const o=document.createElement('div'),g=document.createElement('div'),x=document.createElement('button');o.className='lgm';o.onclick=e=>e.stopPropagation();g.className='ck8';g.setAttribute('role','group');g.setAttribute('aria-label','Color');
  CC.forEach((v,k)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--q',v);b.setAttribute('aria-label','Color '+(k+1));b.setAttribute('aria-pressed',k===c.k);b.onclick=()=>{calPut(calList0().map(y=>y.i===c.i?{...y,k}:y));for(const z of g.children)z.setAttribute('aria-pressed',z===b);$('#lgp').querySelector('[role=switch]').style.setProperty('--k',v);paintG()};g.append(b)});
  x.type='button';x.className='rm';x.textContent='Remove Calendar';let sure=false;x.onclick=()=>{const l=Object.keys(S.ev||{}).filter(f=>evp(f)?.c===c.i&&evp(f).n.trim());if(l.length&&!sure){sure=true;x.classList.add('sure');x.textContent=`Remove ${l.length} ${l.length===1?'Event':'Events'} Too?`;return}putAll(l.map(f=>['ev/'+f,'']));calPut(calList0().filter(y=>y.i!==c.i));lgClose();paintG()};
- o.append(g);if(cals.length>1)o.append(x);return o}
-let evDay='',evCat=0,evNow=null;const evCal=e=>cals.find(c=>c.i===e.c)||cals[0];
+ o.append(g);if(own().length>1)o.append(x);return o}
+let evDay='',evCat=0,evNow=null;const evCal=e=>own().find(c=>c.i===e.c)||cals[0];
 // a change is a list of [key, value]; the old values are kept so it can be undone
 function evDo(l){const was=l.map(([k])=>[k,get(k)??'']);for(const[k,v]of l)put(k,v);paintG();return()=>{for(const[k,v]of was.reverse())put(k,v);paintG()}}
 const evW=(f,e)=>['ev/'+f,e?JSON.stringify(e):''],evNew=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -939,10 +1045,12 @@ function evSave(n,how){const{f,e,s}=evNow,move=gap(s,n.d);
 function evRemove(how){const{f,e,s}=evNow;if(!e.r||how==='all'||how==='later'&&s<=e.d)return evDo([evW(f,null),...evTicks(f,e)]);return how==='one'?evDo([evW(f,{...e,x:[...(e.x||[]),s]}),...evTicks(f,e,0,null,0,s,s)]):evDo([evW(f,{...e,u:plus(s,-1)}),...evTicks(f,e,0,null,0,s)])}
 // one day's window: its events on top, one line below to add; date, repeat and calendar show once adding or changing starts
 function dayEdit(s,id,add){evDay=s;$('#edt').textContent=dayN(s);$('#ea').hidden=false;evMsg();const r=id&&evIds().map(f=>[f,evp(f)]).find(([f,e])=>e&&evDays(e,s,s)[0]&&evId(f,e,s)===id);evForm(r?{f:r[0],e:r[1],s}:null);evRows();if(!$('#ed').open)$('#ed').showModal();if(add)$('#eai').focus();else if(!id)$('#ed form button').focus()}
-function evRows(){$('#edl').replaceChildren(...evIds().flatMap(f=>{const e=evp(f),s=evDay;if(!e||!evDays(e,s,s).length)return[];const r=document.createElement('div'),c=document.createElement('input'),b=document.createElement('button'),n=document.createElement('span'),t=document.createElement('small'),a=evCal(e),k=evTick(f,e,s);r.className='er';r.classList.toggle('cur',evNow?.f===f);
+function evRows(){$('#edl').replaceChildren(...evSeen().flatMap(f=>{const e=evp(f),s=evDay;if(!e||!evDays(e,s,s).length)return[];const r=document.createElement('div'),c=document.createElement('input'),b=document.createElement('button'),n=document.createElement('span'),t=document.createElement('small'),a=evCal(e),k=evTick(f,e,s);r.className='er';r.classList.toggle('cur',evNow?.f===f);
   c.type='checkbox';c.className='ck';c.checked=!!get(k);c.style.setProperty('--c',CC[a.k]);c.setAttribute('aria-label','Done: '+e.n);c.onchange=()=>{put(k,c.checked);r.classList.toggle('dn',c.checked);paintG()};r.classList.toggle('dn',c.checked);
-  b.type='button';b.title='Change';b.setAttribute('aria-label',`Change ${e.n}`);n.textContent=e.n;t.textContent=[a.name,e.r&&RP.find(x=>x[0]===e.r)[1]].filter(Boolean).join(', ');const now=evNow?.f===f;b.append(n,t);b.onclick=()=>{evMsg();evForm({f,e,s});evRows();$('#eni').focus()};
-  if(tick(a))r.append(c);else{const i=document.createElement('i');i.style.setProperty('--k',CC[a.k]);r.append(i)}if(!now)r.append(b);else{const i=document.createElement('input');i.id='eni';i.setAttribute('form','ea');i.value=evNow.n??e.n;i.maxLength=120;i.autocomplete='off';i.enterKeyHint='done';i.setAttribute('aria-label','Event name');i.oninput=()=>{evNow.n=i.value};r.append(i);const x=document.createElement('button');x.type='button';x.className='tr';x.title='Remove';x.setAttribute('aria-label','Remove '+e.n);x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l.9 13.5h10.2L18 6.5M10 10.5v6M14 10.5v6"/></svg>';x.onclick=evBin;r.append(x)}return[r]}))}
+  b.type='button';b.title='Change';b.setAttribute('aria-label',`Change ${e.n}`);n.textContent=e.n;t.textContent=[a.name,e.r&&L(RP.find(x=>x[0]===e.r)[1])].filter(Boolean).join(', ');const now=evNow?.f===f;b.append(n,t);b.onclick=()=>{evMsg();evForm({f,e,s});evRows();$('#eni').focus()};
+  if(tick(a))r.append(c);else{const i=document.createElement('i');i.style.setProperty('--k',CC[a.k]);r.append(i)}if(!now)r.append(b);else{const i=document.createElement('input');i.id='eni';i.setAttribute('form','ea');i.value=evNow.n??e.n;i.maxLength=120;i.autocomplete='off';i.enterKeyHint='done';i.setAttribute('aria-label','Event name');i.oninput=()=>{evNow.n=i.value};r.append(i);const x=document.createElement('button');x.type='button';x.className='tr';x.title='Remove';x.setAttribute('aria-label','Remove '+e.n);x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l.9 13.5h10.2L18 6.5M10 10.5v6M14 10.5v6"/></svg>';x.onclick=evBin;r.append(x)}return[r]}),...gRows())}
+// events from Google Calendar can be ticked here; a click on the name opens them there
+function gRows(){const seen=new Set();return(gX?.events(evDay,evDay)||[]).flatMap(e=>{const a=cals.find(c=>c.id===e.cal),t0=e.start.date?dOf(e.start.date):new Date(e.start.dateTime),t1=e.end?.date||'';if(!a||!shown(a)||seen.has(e.id)||iso(t0)>evDay||t1&&t1<=evDay)return[];seen.add(e.id);const k=evk(t0.getMonth(),e.id,a),n=String(e.summary||L('Untitled')).trim(),r=evt({name:n,k:CC[a.k],id:k,url:e.htmlLink}),s=document.createElement('small');r.className='er gr';s.textContent=a.name;r.append(s);return[r]})}
 function evMsg(t,undo){const o=$('#eam');o.replaceChildren();if(!t)return;o.append(t);if(undo){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=()=>{undo();evMsg();evForm(null);evRows();$('#eai').focus()};o.append(b)}}
 function evForm(x){evNow=x;const e=x?.e;$('#eai').value='';$('#eai').hidden=!!x;$('#ead').value=x?x.s:evDay;$('#ear').value=e?.r||'';$('#eau').value=e?.u||'';if(e)evCat=evCal(e).i;evCats();evRep();evDone();$('#ea').classList.toggle('on',!!x)}
 const evOpen=()=>$('#ea').classList.add('on');$('#eai').addEventListener('click',evOpen);$('#eai').addEventListener('input',evOpen);
@@ -959,7 +1067,7 @@ function evAsk(what,from,go,kind=1){const again=$('#eap')?.from===from;evShut();
 $('#ed').addEventListener('close',()=>evShut());
 const evDone=()=>{const b=(t,f)=>{const x=document.createElement('button');x.type=f?'button':'submit';x.textContent=t;if(f){x.className='lt';x.onclick=f}return x};$('#eab').replaceChildren(...(evNow?[b('Cancel',()=>{evForm(null);evRows()}),b('Save')]:[b('Add')]))};
 // the calendar as a drop-down with its color, and that calendar's own Checkbox switch beside it
-function evCats(){if(!cals.some(c=>c.i===evCat))evCat=cals[0].i;const o=$('#eal'),c=evCal({c:evCat});o.replaceChildren(...cals.map(k=>new Option(k.name,k.i)),...(cals.length<8?[new Option('+ New Calendar','new')]:[]));o.value=c.i;o.hidden=false;$('#ean').hidden=true;$('.ef').style.setProperty('--k',CC[c.k]);$('#eas').setAttribute('aria-checked',tick(c));$('#eas').setAttribute('aria-label','Checkbox for '+c.name)}
+function evCats(){if(!own().some(c=>c.i===evCat))evCat=cals[0].i;const o=$('#eal'),c=evCal({c:evCat});o.replaceChildren(...own().map(k=>new Option(k.name,k.i)),...(own().length<8?[new Option(L('+ New Calendar'),'new')]:[]));o.value=c.i;o.hidden=false;$('#ean').hidden=true;$('.ef').style.setProperty('--k',CC[c.k]);$('#eas').setAttribute('aria-checked',tick(c));$('#eas').setAttribute('aria-label','Checkbox for '+c.name)}
 $('#eal').onchange=()=>{const v=$('#eal').value;if(v!=='new'){evCat=+v;return evCats()}const i=$('#ean');$('#eal').hidden=true;i.hidden=false;i.value='';i.focus()};
 {const i=$('#ean'),end=()=>{if(i.hidden)return;i.hidden=true;const n=i.value.trim();if(n)evCat=calMake(n).i;evCats()};i.onblur=end;i.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();end();$('#eal').focus()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();i.value='';end();$('#eal').focus()}}}
 $('#eas').onclick=()=>{const c=evCal({c:evCat}),on=!tick(c);put('cal/tick',JSON.stringify(cals.filter(k=>k===c?on:tick(k)).map(k=>k.id)));evCats();evRows();paintG()};
@@ -1032,14 +1140,14 @@ async function icOpen(files){const l=[];for(const f of files){const buf=await f.
 // many changes saved in one go; when they don't fit, everything goes back to how it was
 function putAll(l){const set=l=>{P=P27.now(P);for(const[k,v]of l){const[d,f]=k.split('/');(S[d]??={})[f]=v;(P[d]??={})[f]=v}return P27.write(P)},was=l.map(([k])=>[k,get(k)??'']),ok=set(l);if(!ok)set(was);say(P27.saved(ok));return ok}
 // the calendar these events went into last time, or one with the same name
-const icOld=c=>evIds().filter(f=>f.startsWith(c.key)&&evp(f)),icHome=c=>{const f=icOld(c).map(f=>evp(f).c);return cals.find(x=>f.includes(x.i))||cals.find(x=>x.name.toLowerCase()===c.name.toLowerCase())};
+const icOld=c=>evIds().filter(f=>f.startsWith(c.key)&&evp(f)),icHome=c=>{const f=icOld(c).map(f=>evp(f).c);return own().find(x=>f.includes(x.i))||own().find(x=>x.name.toLowerCase()===c.name.toLowerCase())};
 function icAdd(list){const l=[];let n=0;for(const c of list){const home=icHome(c)||calMake(c.name),old=new Map(icOld(c).map(f=>[f,evp(f)]));
   for(const[f,x]of c.events){const b=old.get(f),e={...x,c:b&&cals.some(k=>k.i===b.c)?b.c:home.i};old.delete(f);n++;l.push(['ev/'+f,JSON.stringify(e)]);if(b&&(b.r||'')!==(e.r||'')||b&&!b.r&&b.d!==e.d){const on=evDays(b,E0,E1).filter(s=>get(evTick(f,b,s))),has=new Set(evDays(e,E0,E1));for(const s of on){l.push([evTick(f,b,s),false]);const to=has.has(s)?s:e.r?'':e.d;if(to)l.push([evTick(f,e,to),true])}}}
   for(const[f,b]of old){l.push(['ev/'+f,'']);for(const s of evDays(b,E0,E1))if(get(evTick(f,b,s)))l.push([evTick(f,b,s),false])}}
  const ok=putAll(l);paintG();return ok?n:-1}
 // the last row of the list behind the i button
 function icRow(t){const b=document.createElement('button');b.type='button';b.id='imb';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4 15.5v5h16v-5"/></svg>';b.append(t);b.onclick=()=>{$('#tour').close();icShow();$('#imd').showModal()};return b}
-let icL=[];const icN=n=>`${n} ${n===1?'Event':'Events'}`,icRoom=()=>8-cals.length;
+let icL=[];const icN=n=>`${n} ${n===1?'Event':'Events'}`,icRoom=()=>8-own().length;
 function icShow(l=[],t=''){icL=l;$('#imm').textContent=t;$('#ims').hidden=!l.length;$('#imf').hidden=!!l.length;let room=icRoom();$('#iml').replaceChildren(...l.map((c,j)=>{const r=document.createElement('label'),i=document.createElement('input'),n=document.createElement('span'),s=document.createElement('small'),home=icHome(c);i.type='checkbox';i.className='ck';i.dataset.j=j;i.checked=c.events.length>0&&(!!home||room-->0);i.disabled=!c.events.length;n.textContent=home?.name||c.name;s.textContent=c.events.length?icN(c.events.length):'Nothing In 2027';r.append(i,n,s);i.onchange=icGo;return r}));icGo()}
 function icGo(){const on=[...$('#iml').querySelectorAll('input:checked')].map(i=>icL[i.dataset.j]),more=on.filter(c=>!icHome(c)).length-icRoom();$('#imy').disabled=!on.length||more>0;if(icL.length)$('#imm').textContent=more>0?`The planner holds eight calendars. Leave out ${more} more, or remove one first.`:'';return on}
 {const pick=document.createElement('input');pick.type='file';pick.multiple=true;pick.accept='.ics,.zip,text/calendar,application/zip';$('#imf').onclick=()=>{pick.value='';pick.click()};
@@ -1113,7 +1221,7 @@ const TS=[['cover','',6,'Welcome','This is your planner for 2027. Take a short l
 ['m01-open','.webp',8,'Recap','Every day you give a title grows here as a cell. The more you plan and write that day, the bigger it gets. Click it to open that week.'],
 ['favorites','.spread',9,'Look Back','At the end of the year, open Review for the highlights of the year and your favorites, from the best month to the best book.'],
 ['wheel','.page',6,'Wheel Of Life','Score eight parts of your life from 0 to 10, once at the start of the year and once at the end. The two shapes on the wheel show what has changed. Write down what you learned in Reflection.'],
-['cover','#ut button,#ut a',11,'You’re Ready','Everything you type is saved automatically, but only in this browser, so make a Backup now and then. Ctrl Z (Command Z on a Mac) takes back a change. The three lines open a small menu. In it, the magnifying glass searches every page. The arrow pointing down opens Backup, and the round arrow saves right away. Press the i any time to pick a topic and see that part again. If something is not working, or you have an idea, use the envelope to send Feedback.'],
+['cover','#ut button,#ut a',11,'You’re Ready','Everything you type is saved automatically, but only in this browser, so make a Backup now and then. Ctrl Z (Command Z on a Mac) takes back a change. The three lines open a small menu. In it, the magnifying glass searches every page. The globe switches between English and Chinese, the arrow pointing down opens Backup, and the round arrow saves right away. Press the i any time to pick a topic and see that part again. If something is not working, or you have an idea, use the envelope to send Feedback.'],
 ['cover','',2,'A Beautiful Year','May 2027 bring you closer to the person you want to be. Come back here often, be honest with yourself, and leave a little time to look back. You do not have to fill every page. A few true lines are enough.\n\nWishing you a wonderful year.']];
 const TPT=[['Getting Around',0,['How Far Along','Find Your Way','You’re Ready']],
 ['Plan Your Year',3,['Manifestation Moodboard','Start With One Word','Fill In The Mandala','Choose Your Ten Goals']],
@@ -1121,53 +1229,22 @@ const TPT=[['Getting Around',0,['How Far Along','Find Your Way','You’re Ready'
 ['Calendar And Events',7,['Month Calendar','Add An Event','Change An Event','Your Own Calendars','Check Boxes']],
 ['Week By Week',4,['Week By Week']],
 ['Look Back',9,['Look Back','Wheel Of Life']]],TPN={'You’re Ready':'Search And Backup'},// a step's title inside a part, where it differs
-TPW=0;
+TPW={ask:'Pick A Topic',all:'The Whole Tour',topics:'Topics',done:'Done'};
 let tI=0,tP=null,tFrom='',tIv=0;
-/* the tour in Chinese, by its English title; names of pages and buttons stay as the planner shows them */
-const TZ={
-'Welcome':['歡迎','這是你的 2027 年手帳。花一分鐘看一圈，認識每個地方放什麼、怎麼用。'],
-'How Far Along':['今年過了多少','這條進度條顯示 2027 年已經過了多少。顏色跟著一年的氣溫變化，冷的月份偏藍，暖的月份偏橘。'],
-'Find Your Way':['怎麼換頁','這個選單在每一頁都一樣。按 2027 會回到封面，也會打開規劃一整年的頁面。Jan. 到 Dec. 是十二個月份，Review 用來回顧，Notes 是自由書寫的空間，按打開的那一頁的名字可以改名。不管在哪一頁，按 Today 都會跳到這一週。用電腦時，左右拖曳或滑動也可以翻頁。'],
-'Manifestation Moodboard':['顯化 Moodboard','3 & 5 Year Blueprint 寫的是你想過的生活。先用文字描述，再按板子上的一格，放進自己的照片。在字卡上寫一句「我是…」開頭的話，就像已經實現了一樣。'],
-'Start With One Word':['從一個詞開始','一年的計畫從這裡開始。選一個詞，代表你想要的 2027。它會自動出現在曼陀羅九宮格（Mandala Chart）的正中央。'],
-'Fill In The Mandala':['填滿曼陀羅','在你的詞周圍寫下八個主題。每個主題會有自己的一格，可以再寫八件能做的事，加起來就是 64 個想法。'],
-'Choose Your Ten Goals':['選出十個目標','九宮格填滿後，從 64 個想法裡挑出最重要的十個，寫下來當作今年的目標。'],
-'Inside A Month':['一個月裡有什麼','選一個月份，就會出現它的頁面。先是 Q & Recap（提問和回顧）、Goals & Habit（目標和習慣）和 Calendar（月曆），接著是這個月的每一週。'],
-'Two Questions A Month':['每月兩個問題','第一題選一邊，寫下你的理由。第二題用自己的話回答。'],
-'Month Calendar':['月曆','可以幫任何一天取名字，例如「野餐日」。按日期會打開那一週。'],
-'Add An Event':['新增行程','按一天裡的空白處，輸入名稱，再選日期、多久重複一次（Repeat）和放進哪個行事曆（Calendar），最後按 Add。'],
-'Change An Event':['修改行程','做完就打勾。按行程的名字可以改名、換日期或改重複方式，改完按 Save。按垃圾桶可以刪除。如果是重複的行程，可以選只改這一天、這天和之後，或全部。'],
-'Your Own Calendars':['建立自己的行事曆','行事曆用顏色把行程分類，一開始有 Work 和 Life。按 + Calendar 可以再新增，最多八個。按名字可以改名或換顏色，按彩色方塊可以隱藏或顯示它的行程。想帶入 Google Calendar 的 2027 行程，按 i，再選「匯入」。'],
-'Check Boxes':['勾選框','每個行事曆可以選擇要不要有勾選框。按它的名字，打開 Checkbox，行程就能打勾；像生日這種只需要看到的，可以關掉。在這裡試試開關：'],
-'Week By Week':['每一週','寫下每天的事。3 Things This Week 就是三行空白，想怎麼用都可以，也可以先寫。只有在勾選框打勾的行程，才會累積到 Done This Week（本週完成）。'],
-'Recap':['每月回顧','每個取了名字的日子，都會在這裡長成一顆細胞。那天的行程和文字越多，細胞就越大。按一下會打開那一週。'],
-'Look Back':['回頭看看','到了年底，打開 Review，寫下今年的精彩時刻和你的最愛，從最棒的月份到最好看的書。'],
-'Wheel Of Life':['生命之輪','替生活的八個面向打分數，從 0 到 10，年初一次、年底一次。輪子上的兩個形狀會讓你看見哪裡變了。把體會寫在 Reflection。'],
-'You’re Ready':['可以開始了','你寫的內容都會自動儲存，但只存在這個瀏覽器裡，記得偶爾做一份備份。改錯了可以按 Ctrl Z（Mac 是 Command Z）復原。三條線會打開小選單，裡面的放大鏡可以搜尋每一頁，往下的箭頭是 Backup（備份），圓形箭頭會立刻儲存。按 i 可以隨時選一個主題，重看那部分。如果有東西不能用，或你有任何想法，請按信封圖示留下 Feedback。'],
-'A Beautiful Year':['美好的一年','願 2027 帶你更靠近想成為的自己。常回來看看，對自己誠實，也留一點時間回顧。不必把每一頁都填滿，幾句真心話就夠了。\n\n祝你有美好的一年。'],
-// the topics behind the i button, marked # because some share a name with a step
-'Getting Around#':'認識介面','Plan Your Year#':'規劃一整年','Inside A Month#':'一個月裡有什麼','Calendar And Events#':'月曆和行程','Week By Week#':'每一週','Look Back#':'回顧','Search And Backup#':'搜尋和備份'};
-const TW={en:['Back','Next','Start','Begin 2027','Close The Tour','中文','Pick A Topic','The Whole Tour','Topics','Done','Import Google Calendar'],zh:['上一步','下一步','開始','開始 2027','關閉導覽','English','想看哪個部分？','完整導覽','主題','完成','匯入 Google Calendar']};
-const tLang=()=>{const l=get('cal/lang');return l==='zh'||l==='en'?l:/^zh/i.test(navigator.language)?'zh':'en'},
- tTopic=n=>tLang()==='zh'&&TZ[n+'#']||n,
- tText=i=>{const[,,,t,p]=TS[i],z=tLang()==='zh'&&TZ[t]||[t,p];return[tP&&TPN[t]?tTopic(TPN[t]):z[0],z[1]]};
-function tWords(){const l=tLang(),w=TW[l];$('#tour').lang=l==='zh'?'zh-Hant':'en';$('#tk').textContent=w[0];$('#tyb').textContent=w[3];$('#tx').title=w[4];$('#tx').setAttribute('aria-label',w[4]);const b=$('#tl');b.textContent=w[5];b.lang=l==='zh'?'en':'zh-Hant';return w}
-$('#tl').onclick=()=>{put('cal/lang',tLang()==='zh'?'en':'zh');tI<0?tMenu():tStep(tI);$('#tl').focus({preventScroll:true})};
-
 const tL=()=>tP||TS.map((_,i)=>i);
 function tGo(d){const L=tL(),k=L.indexOf(tI)+d;if(k<0)return tP&&tMenu();if(k>=L.length)return $('#tour').close();tStep(L[k])}
-function tMenu(){tI=-1;tP=null;utOpen(false);tPage(tFrom);scrollTo(0,0);$('#tc').classList.add('menu');$('#ta').style.setProperty('--i','var(--a-m07)');const w=tWords();$('#tt').textContent=w[6];
- const o=$('#tm');o.replaceChildren(...[...TPT,[w[7],6]].map(([n,a,s])=>{const b=document.createElement('button'),i=document.createElement('i');b.type='button';i.className='art';i.style.setProperty('--i',`var(--a-m${p2(a+1)})`);b.append(i,tTopic(n));b.onclick=()=>{tP=s?s.map(x=>TS.findIndex(y=>y[3]===x)).filter(x=>x>=0):null;tStep(tL()[0])};return b}));
- o.append(icRow(w[10]));tPlace();o.scrollTop=0;o.firstChild.focus({preventScroll:true})}
+function tMenu(){tI=-1;tP=null;utOpen(false);tPage(tFrom);scrollTo(0,0);$('#tc').classList.add('menu');$('#ta').style.setProperty('--i','var(--a-m07)');$('#tt').textContent=TPW.ask;
+ const o=$('#tm');o.replaceChildren(...[...TPT,[TPW.all,6]].map(([n,a,s])=>{const b=document.createElement('button'),i=document.createElement('i');b.type='button';i.className='art';i.style.setProperty('--i',`var(--a-m${p2(a+1)})`);b.append(i,n);b.onclick=()=>{tP=s?s.map(x=>TS.findIndex(y=>y[3]===x)).filter(x=>x>=0):null;tStep(tL()[0])};return b}));
+ o.append(icRow('Import Google Calendar'));tPlace();o.scrollTop=0;o.firstChild.focus({preventScroll:true})}
 function tour1(){if(!get('cal/tour')&&!navigator.webdriver&&!$('dialog[open]'))tourGo()}
 function tourGo(){tFrom=cur;$('#tour').showModal();tP=null;get('cal/tour')?tMenu():tStep(0);clearInterval(tIv);tIv=setInterval(tPlace,200)}
 function tPage(r){if(cur===r)return;try{history.replaceState(null,'','#'+r)}catch{}show(r)}
-function tStep(i){tI=i;const L=tL(),n=L.indexOf(i);$('#tc').classList.remove('menu');const[r,q,a]=TS[i],[t,p]=tText(i),w=tWords(),end=i===TS.length-1;tPage(r);utOpen(!!q&&q.startsWith('#ut'));if(i>TS.length-4)tyLoad();if(end){$('.tyw h2').textContent=t;return tyOn(p)}tyOff();
- $('#ta').style.setProperty('--i',`var(--a-m${p2(a+1)})`);$('#tt').textContent=t;$('#tp').textContent=p;$('#tn').textContent=`${n+1} / ${L.length}`;
- $('#tour').dataset.s=TS[i][3];$('#td').hidden=TS[i][3]!=='Check Boxes';$('#tv').hidden=!/An Event$/.test(TS[i][3]);$('#tk').style.visibility=n||tP?'':'hidden';$('#tk').textContent=n?w[0]:w[8];$('#tx').style.visibility=end?'hidden':'';$('#tg').textContent=end?w[3]:tP&&n===L.length-1?w[9]:i?w[1]:w[2];
+function tStep(i){tI=i;const L=tL(),n=L.indexOf(i);$('#tc').classList.remove('menu');const[r,q,a,t,p]=TS[i],end=i===TS.length-1;tPage(r);utOpen(!!q&&q.startsWith('#ut'));if(i>TS.length-4)tyLoad();if(end)return tyOn(p);tyOff();
+ $('#ta').style.setProperty('--i',`var(--a-m${p2(a+1)})`);$('#tt').textContent=tP&&TPN[t]||t;$('#tp').textContent=p;$('#tn').textContent=`${n+1} / ${L.length}`;
+ $('#tour').dataset.s=TS[i][3];$('#td').hidden=TS[i][3]!=='Check Boxes';$('#tv').hidden=!/An Event$/.test(TS[i][3]);$('#tk').style.visibility=n||tP?'':'hidden';$('#tk').textContent=n?'Back':TPW.topics;$('#tx').style.visibility=end?'hidden':'';$('#tg').textContent=end?'Begin 2027':tP&&n===L.length-1?TPW.done:i?'Next':'Start';
  const e=q&&$(q);if(e&&innerWidth<=640&&!e.closest('header'))scrollTo(0,e.getBoundingClientRect().top+scrollY-12);else{scrollTo(0,0);if(e){const x=e.getBoundingClientRect();if(x.bottom>innerHeight-24&&x.height<innerHeight/2)scrollTo(0,x.bottom-innerHeight+24)}}
  tPlace();$('#tg').focus({preventScroll:true})}
-function tPlace(){const q=TS[tI]?.[1]||'',h=$('#th'),c=$('#tc'),W=innerWidth,H=innerHeight,g=14,many=q.includes(','),w=c.offsetWidth,k=c.offsetHeight;
+function tPlace(){lnNow();const q=TS[tI]?.[1]||'',h=$('#th'),c=$('#tc'),W=innerWidth,H=innerHeight,g=14,many=q.includes(','),w=c.offsetWidth,k=c.offsetHeight;
  const b=(q?many?$$(q):[$(q)]:[]).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(x=>x.width&&x.height);
  let x=(W-w)/2,y=(H-k)/2;h.classList.toggle('no',!b.length);
  if(b.length){const o=6,l=Math.max(4,Math.min(...b.map(a=>a.left))-o),r=Math.min(W-4,Math.max(...b.map(a=>a.right))+o),t=Math.max(4,Math.min(...b.map(a=>a.top))-o),d=Math.min(H-4,Math.max(...b.map(a=>a.bottom))+o);
@@ -1236,7 +1313,7 @@ function sdOpen(){const t=$$('#tabs button'),i=t.findIndex(e=>e.hasAttribute('ar
 function sdFold(b){if(!b.closest('#tabs')||b.dataset.go!==cur||!document.documentElement.classList.contains('side'))return false;$('#sub').classList.toggle('shut');sdOpen();return true}
 side();addEventListener('resize',side);
 function utOpen(on){$('#ut').classList.toggle('on',on);$('#mn').setAttribute('aria-expanded',on)}
-$('#ut').addEventListener('click',e=>{const b=e.target.closest('#ut>*');if(!b)return;if(b.id==='mn')return utOpen(!$('#ut').classList.contains('on'));if(b.id!=='rf'){if(b.id!=='info')$('#mn').focus({preventScroll:true});utOpen(false)}},true);
+$('#ut').addEventListener('click',e=>{const b=e.target.closest('#ut>*');if(!b)return;if(b.id==='mn')return utOpen(!$('#ut').classList.contains('on'));if(b.id!=='rf'&&b.id!=='lng'){if(b.id!=='info')$('#mn').focus({preventScroll:true});utOpen(false)}},true);
 addEventListener('pointerdown',e=>{if(!$('#tour').open&&!e.target.closest?.('#ut>*'))utOpen(false)},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]')&&$('#ut').classList.contains('on')){if(document.activeElement?.closest('#ut'))$('#mn').focus();utOpen(false)}});
 let fl=null,flSkip='',flIn=false;
@@ -1291,7 +1368,7 @@ addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||!flOn()||Math.abs(e.delta
 addEventListener('resize',()=>{if(fl)flEnd(fl.done!==false&&!fl.drag)});
 function goDay(s){const[y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d),w=wkOf(x),r='w'+p2(w),i=Math.round((x-mon(w))/864e5),see=()=>{const e=$$('#app .wk')[i];if(!e)return;e.scrollIntoView({block:'nearest'});if(!still.matches)e.animate([{backgroundColor:'#b8330f33'},{backgroundColor:'#b8330f00'}],{duration:1600,easing:'ease-out'})};
  if(location.hash.slice(1)===r){show(r);see()}else{addEventListener('hashchange',see,{once:true});location.hash=r}}
-const bdWhen=k=>{const f=get(k+'d');return f&&evp(f)?.d||''};
+const bdWhen=k=>{const f=get(k+'d');return String(f).startsWith('g|')?gX?gX.when(f):f.split('|')[3]:f&&evp(f)?.d||''};
 let bdK='',bdBusy=false;const bdDay=s=>{const[,m,d]=s.split('-').map(Number);return SM[m-1]+' '+d};
 function bdPaint(){for(const e of $$('#app .bk .item')){const i=e.querySelector('input[data-k]:not([type=checkbox])'),k=i.dataset.k,on=!!i.value.trim(),day=bdWhen(k);let b=e.querySelector('.bp');if(!on){b?.remove();e.classList.remove('dt');if(get(k+'d')&&i!==document.activeElement)put(k+'d','');continue}
  if(!b){b=document.createElement('button');b.type='button';b.className='bp';b.dataset.bp=k;e.append(b)}
@@ -1299,11 +1376,12 @@ function bdPaint(){for(const e of $$('#app .bk .item')){const i=e.querySelector(
 const bdSay=(t,bad)=>{$('#bdm').textContent=t;$('#bdm').classList.toggle('bad',!!bad)};
 // an item that has its day opens that day; once added, the window only says so
 const bdDone=on=>{$('#bdg').hidden=!on;$('#bda').hidden=$('#bdd').parentNode.hidden=$('#bdw').hidden=on};
-function bdOpen(k){const s=bdWhen(k),n=nowS(),l=calList0(),o=$('#bdc');if(s)return goDay(s);bdK=k;$('#bdt').textContent=String(get(k)||'').trim();$('#bdd').value=/^2027/.test(n)?n:'2027-01-01';o.replaceChildren(...l.map(c=>new Option(c.n.trim()||'Untitled',c.i)));if(l.some(c=>c.i===evCat))o.value=evCat;bdDone(false);bdSay('');$('#bd').showModal();$('#bdd').focus()}
-function bdAdd(){const s=$('#bdd').value,n=String(get(bdK)||'').trim(),f=evNew();if(!n)return;if(!/^2027-\d\d-\d\d$/.test(s)||!isDay(s))return bdSay('Pick a day in 2027',true);evCat=+$('#bdc').value;put(...evW(f,{n,d:s,c:evCat}));put(bdK+'d',f);bdPaint();bdSay('Added on '+bdDay(s)+'. Click its name there to move or remove it.');bdDone(true);$('#bdg').focus()}
+function bdOpen(k){const s=bdWhen(k),n=nowS(),l=calList0(),o=$('#bdc');if(s)return goDay(s);bdK=k;$('#bdt').textContent=String(get(k)||'').trim();$('#bdd').value=/^2027/.test(n)?n:'2027-01-01';o.replaceChildren(...l.map(c=>new Option(c.n.trim()||L('Untitled'),c.i)));if(l.some(c=>c.i===evCat))o.value=evCat;for(const c of gX?.mine()||[])o.append(new Option(`${c.n} (Google)`,'g:'+c.id));bdDone(false);bdSay('');$('#bd').showModal();$('#bdd').focus()}
+async function bdAdd(){const s=$('#bdd').value,n=String(get(bdK)||'').trim(),f=evNew();if(!n)return;if(!/^2027-\d\d-\d\d$/.test(s)||!isDay(s))return bdSay('Pick a day in 2027',true);const to=$('#bdc').value;if(to.startsWith('g:')){const k=bdK,b=$('#bda');if(b.disabled)return;b.disabled=true;bdSay('Adding');try{put(k+'d',await gX.add(to.slice(2),n,s));paintG();bdPaint();if(bdK===k){bdSay('Added on '+bdDay(s));bdDone(true);$('#bdg').focus()}}catch(e){bdSay(gX.why(e),true)}b.disabled=false;return}evCat=+to;put(...evW(f,{n,d:s,c:evCat}));put(bdK+'d',f);bdPaint();bdSay('Added on '+bdDay(s)+'. Click its name there to move or remove it.');bdDone(true);$('#bdg').focus()}
 addEventListener('focusout',e=>{if(e.target.closest?.('#app .bk'))setTimeout(bdPaint)});
 $('#bda').onclick=bdAdd;$('#bdg').onclick=()=>{const s=bdWhen(bdK);$('#bd').close();if(s)goDay(s)};
 addEventListener('click',e=>{const b=e.target.closest?.('[data-day],[data-bp]');if(!b)return;e.preventDefault();if(b.dataset.day)goDay(b.dataset.day);else bdOpen(b.dataset.bp)});
+lnMark();if(lnZ){lnWalk(document.body);lnOb.takeRecords();document.title=L('2027 Planner')}
 show(location.hash.slice(1)||ls('p27-at')||'cover');say(P27.saved(P27.ok));P27.ui();tour1();
 // the same planner open in a second tab
 addEventListener('storage',e=>{if(e.key!=='p27')return;P=P27.read()||{};for(const d in S)delete S[d];for(const d in P)S[d]={...P[d]};fill()});
