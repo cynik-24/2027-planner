@@ -44,7 +44,7 @@ Give several days the same name, like Road Trip, and they share one cell, with D
 
 **Keys that feel like keys.** Every month has its own key with its creature on it. Press one and it sinks in with a chunky Y2K edge and stays down, like a button on an old handheld game, while its pages unfold underneath.
 
-![The planner on a computer: the month keys on the left with May pressed in, its questions and its Recap](images/nav.png)
+![The planner on a computer: the month keys on the left with May pressed in, its questions still hidden behind the shadow of its creature, and its Recap](images/nav.png)
 
 **Turn the page.** On a computer, drag the paper sideways and it folds over, with the next page already waiting underneath. Swipe on a trackpad if you prefer.
 
@@ -54,7 +54,7 @@ Give several days the same name, like Road Trip, and they share one cell, with D
 
 ![A week, with events ticked off and Done This Week growing at the foot of the page](images/week.png)
 
-**Pick a side.** Each month opens with two questions. In the first you choose an answer and defend it: *Which is kinder: a painful truth, or a gentle lie?* The second is only for you: *What are you ready to let go of?*
+**Wait for the 1st.** Every month keeps two questions for you, and they stay hidden until its first day. Until then you only see the shadow of that month's creature. In the first question you pick a side and defend it. The second has no sides and is only for you.
 
 **Plan from one word.** Choose a word for the year. It lands in the center of a mandala chart, opens into eight themes and 64 ideas, and from those you pick ten goals. For the longer view there are moodboards for your own photos and a sentence that begins with *I am*.
 
